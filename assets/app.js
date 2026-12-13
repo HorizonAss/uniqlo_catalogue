@@ -1396,14 +1396,7 @@
     node.appendChild(media);
 
     var body = el('div', 'pcard__body');
-    var logo = document.createElement('img');
-    logo.className = 'pcard__logo';
-    logo.src = './assets/uniqlo-mono.svg';
-    logo.alt = 'UNIQLO';
-    logo.width = 34;
-    logo.height = 34;
-    logo.loading = 'lazy';
-    body.appendChild(logo);
+    var head = el('div', 'pcard__head');
 
     var title = el('h3', 'pcard__title');
     var titleBtn = el('button', 'pcard__title-btn',
@@ -1411,7 +1404,18 @@
     titleBtn.type = 'button';
     titleBtn.title = '查看完整记录';
     title.appendChild(titleBtn);
-    body.appendChild(title);
+
+    var logo = el('a', 'pcard__logo');
+    logo.setAttribute('aria-label', '官网商品页');
+    if (base.product_url && base.product_url !== '未提供') {
+      logo.href = base.product_url;
+      logo.target = '_blank';
+      logo.rel = 'noopener noreferrer';
+    }
+
+    head.appendChild(title);
+    head.appendChild(logo);
+    body.appendChild(head);
 
     body.appendChild(el('p', 'pcard__id', cardIdText(base)));
 
