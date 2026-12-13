@@ -1774,10 +1774,26 @@
     };
   }
 
+  var SEARCH_PLACEHOLDERS = {
+    name: '输入商品名，例如 袜子、摇粒绒',
+    code: '精准查 SKU，例如 644513'
+  };
+
+  function syncSearchPlaceholder() {
+    var field = $('search-field');
+    var input = $('filter-q');
+    if (!field || !input) { return; }
+    input.placeholder = SEARCH_PLACEHOLDERS[field.value] || SEARCH_PLACEHOLDERS.name;
+  }
+
   function wireEvents() {
     $('filter-q').addEventListener('input', debounce(function () { applyFilters(); }, SEARCH_DEBOUNCE_MS));
     if ($('search-field')) {
-      $('search-field').addEventListener('change', function () { applyFilters(); });
+      syncSearchPlaceholder();
+      $('search-field').addEventListener('change', function () {
+        syncSearchPlaceholder();
+        applyFilters();
+      });
     }
     if ($('search-go')) {
       $('search-go').addEventListener('click', function () { applyFilters(); });
