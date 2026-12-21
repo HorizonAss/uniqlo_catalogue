@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T160200Z-1.0.0",
+  "generated_at": "2026-12-21T16:09:12Z",
+  "published_at": "2026-12-21T16:15:59Z",
+  "program_version": "1.0.0",
+  "config_version": "2026.05.19-1",
+  "total_records": 143465,
+  "markets": [
+    {
+      "code": "UK",
+      "name": "United Kingdom",
+      "currency_code": "GBP",
+      "variant_count": 33096
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "currency_code": "AUD",
+      "variant_count": 21379
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "currency_code": "USD",
+      "variant_count": 27131
+    },
+    {
+      "code": "CN",
+      "name": "China Mainland",
+      "currency_code": "CNY",
+      "variant_count": 61859
+    }
+  ],
+  "totals": {
+    "variants": 143465,
+    "products": 7624,
+    "price_coverage": 0.9996
+  },
+  "by_region": {
+    "AU": 21379,
+    "CN": 61859,
+    "UK": 33096,
+    "US": 27131
+  },
+  "by_stock_status": {
+    "in_stock": 61065,
+    "out_of_stock": 29589,
+    "low_stock": 11866,
+    "not_listed": 28975,
+    "unknown": 11914,
+    "preorder": 56
+  },
+  "web": {
+    "file_count": 3845,
+    "bytes": 589823331,
+    "index_html_sha256": "2844c621e5552279731d2f338d9abde921d8a0001d2b6d1a32b3bc1fd32ab51d"
+  },
+  "manifest_sha256": "ca37fe319976738009adc9dc8f88156bbb5c6358281025cba29e2c5fa9a8a086",
+  "workbook": {
+    "workbook": "downloads/uniqlo_current_all_markets.xlsx",
+    "bytes": 43221851,
+    "sha256": "1a426a2a6e912f5a4f3ed486c05555dd4ae342faff3b3e1e4896565e63323a4e"
+  },
+  "search_index": [
+    {
+      "region_code": "AU",
+      "record_count": 21379,
+      "bytes": 17049247,
+      "sha256": "7ebd56bdc04c27c9b3079edc379dc60d35030c0922cc04af6f54e55b71b69435"
+    },
+    {
+      "region_code": "CN",
+      "record_count": 61859,
+      "bytes": 48401208,
+      "sha256": "8c0227cd5cb0466e7b90d019fff5cfbdcc64bed520146ffe583dfa808dac64bf"
+    },
+    {
+      "region_code": "UK",
+      "record_count": 33096,
+      "bytes": 27180453,
+      "sha256": "bf64e9e4061b48ab0e36a54160b5f4285ddaa60dbdbdbe914fa3635c006da65f"
+    },
+    {
+      "region_code": "US",
+      "record_count": 27131,
+      "bytes": 21923449,
+      "sha256": "d786ebb8ca56bd4f5a2fbdf01703427cc7b701c85b10017a5ecf6362e16d6465"
+    }
+  ],
+  "pages": {
+    "branch": "gh-pages",
+    "commit": "c5ebad0aee2ecba85e7f4b7fba76263f2e788627"
+  },
+  "notes": "",
+  "record_sources": [
+    "data/manifest.json",
+    "data/summary.json"
+  ],
+  "changes": {
+    "page": [
+      "src/thumbnails.py",
+      "src/web_assets/app.js",
+      "src/web_assets/index.html",
+      "src/web_assets/styles.css",
+      "src/web_catalog.py"
+    ],
+    "tools": [
+      "tools/check_frontend_contract.py",
+      "tools/deploy_web.py",
+      "tools/publish.py",
+      "tools/update_thumbnails.py",
+      "tools/verify_catalogue_ui.py",
+      "tools/verify_delisting.py",
+      "tools/verify_portable.py",
+      "tools/verify_taxonomy.py"
+    ],
+    "tests": [
+      "tests/fixtures/au_product_l2s.json",
+      "tests/fixtures/cn_classification.json",
+      "tests/fixtures/cn_prodinfo.json",
+      "tests/fixtures/cn_product_shell.html",
+      "tests/fixtures/cn_search_page.json",
+      "tests/fixtures/cn_spu.json",
+      "tests/fixtures/cn_stock.json",
+      "tests/fixtures/uk_catalog_page.json",
+      "tests/fixtures/uk_product_l2s.json",
+      "tests/fixtures/uniqlo_cn_robots.txt",
+      "tests/fixtures/uniqlo_com_robots.txt",
+      "tests/fixtures/us_product_l2s.json",
+      "tests/test_cn_adapter.py",
+      "tests/test_market_normalization.py",
+      "tests/test_publish.py",
+      "tests/test_robots_and_web.py",
+      "tests/test_update_mode.py"
+    ],
+    "docs": [
+      "README.md",
+      "docs/DEVELOPER_GUIDE.md"
+    ],
+    "record": [],
+    "other": [
+      ".gitignore",
+      "audit/variants.jsonl"
+    ]
+  }
+}
