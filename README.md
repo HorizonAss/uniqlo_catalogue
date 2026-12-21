@@ -498,6 +498,29 @@ ollup_children，
   单个商品查一次，不影响搜索索引体积。
 * 想跳过这一步：`--skip-thumbnails`（网页就没有图）。
 
+**只补缩略图（不重抓商品清单）**：图片源返回 567/429 时下载会中止，已完成的文件保留。
+缺图时运行下面这条命令即可补齐——它只读现有 SQLite 的 products 表（不发任何清单请求）、
+复用 `cache/thumbnails.json` 的探测结果、只下载缺失的文件（已有的不会重复下载），
+补齐后重建 `output/web`（manifest 的 thumbnails 计数随之更新），加 `--portable-bundle`
+还会顺带重建便携包：
+
+```bash
+python tools/update_thumbnails.py --output-dir output --portable-bundle
+# 遇到限流可自动等一会儿再试几轮：
+python tools/update_thumbnails.py --output-dir output --portable-bundle --rounds 3 --round-wait 60
+```
+
+* 它不会调用采集接口、不会写数据库、不会重建 Excel；
+* 这次一个都没补到时（源站还在限流）会跳过网页重建并返回退出码 3；
+* 已补齐数量 / 还缺多少会写进日志；还缺时过一会儿再跑同一条命令即可。
+
+**567 / 429 是什么**：CN 图片源（`www.uniqlo.cn/hmall/test/...`）对「没有浏览器样式的请求头」的
+GET 会直接回 567（返回一小段 HTML 而不是图片）——`download_missing_thumbnails` 以前只带默认
+requests UA，所以批量下载一开始就全军覆没。现在下载请求带上了
+`Referer: https://www.uniqlo.cn/`、Chrome 的 `User-Agent` 和 `Accept: image/...`，
+实测同一张图由 567 变成 200。若这样仍出现 567/429，才是源站按 IP 的临时限流：
+等几分钟重跑同一条命令，或在 Clash 里换一个出口节点/关掉系统代理再试即可。
+
 **一个商品同时出现在多个分类页**——这是官网的常态（例如既挂在「外套」又挂在
 「AIRism」或某个联名系列）。旧版只记录最深的那个分类路径，于是用另一个分类名
 检索会得到 0 条。现在的处理分三层：
@@ -596,6 +619,7 @@ python tools/check_deploy.py output --host github
 
 # 3) 发布（二选一）
 #   GitHub：gh-pages 只放最新站点；main 追加版本记录（源码 + releases/ + VERSION_LOG.md）
+#   代理自动检测（环境变量 / Windows 系统代理 / Clash 常见端口），也可加 --proxy <url> 或 --proxy none
 python tools/publish.py --remote https://github.com/<你>/<仓库>.git
 #   Cloudflare Pages（不涉及 git 分支）
 python tools/deploy_web.py --target cloudflare --project uniqlo-catalogue
@@ -708,6 +732,13 @@ git ls-remote --heads https://github.com/<你>/<仓库>.git
 
 * `manually update.txt`（本地发布笔记）与 `etc/aau_token` 等含凭据的文件**不会**进 `main`；
   提交前还会扫描可疑 token，发现就中止（避免把凭据推到公开仓库）；
+* main 的 commit 信息会自动对比“这次源码 vs 上次发布”，把改动文件写进 commit（标题带
+  `· 页面改动 N 项`，正文按 页面/工具/测试/文档 分组列出文件）；也可以 `--message "自定义标题"` 覆盖标题，
+  `--notes "备注"` 写进版本记录；
+* 代理自动检测：优先环境变量（`HTTPS_PROXY` 等），其次 Windows 系统代理（Clash Verge 打开
+  “系统代理”时通常就是 `http://127.0.0.1:7897`），最后探测常见本地端口（7897 / 7890 / 7891 /
+  7892 / 1080 / 10808 / 10809 / 2071 / 2080）。检测到后自动注入 `HTTP(S)_PROXY`，clone / push /
+  ls-remote 全部走代理；可用 `--proxy http://127.0.0.1:7897` 指定，`--proxy none` 强制直连；
 * 只推站点不写记录：`python tools/publish.py --remote <repo> --skip-pages`（只写 main）/ `--skip-main`（只推站点）；
 * 演练（不 clone / commit / push）：`--dry-run`；
 * 仓库 Settings → Pages 的分支仍然选 `gh-pages`；`main` 只用于看历史和源码；

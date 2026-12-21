@@ -196,6 +196,19 @@ def render_release_md(record: dict) -> str:
             f"- Excel：`{workbook.get('workbook')}` / {workbook.get('bytes', 0) / 1048576:.1f} MB / "
             f"SHA256 `{workbook.get('sha256')}`"
         )
+    changes = record.get("changes") or {}
+    page_changes = changes.get("page") or []
+    if page_changes:
+        lines += ["", "## 页面改动", ""]
+        lines += [f"- `{item}`" for item in page_changes]
+    others = [
+        item
+        for key in ("tools", "tests", "docs", "other")
+        for item in (changes.get(key) or [])
+    ]
+    if others:
+        lines += ["", "## 其它源码改动", ""]
+        lines += [f"- `{item}`" for item in others]
     notes = (record.get("notes") or "").strip()
     if notes:
         lines += ["", "## 备注", "", notes]
@@ -248,6 +261,81 @@ def render_version_log(releases_dir: Path) -> str:
         )
     lines.append("")
     return "\n".join(lines)
+
+
+# 页面相关文件：改动这些就等于“页面发生了变化”
+PAGE_PREFIXES = (
+    "src/web_assets/",
+    "src/web_catalog.py",
+    "src/thumbnails.py",
+)
+
+
+def classify_changes(paths: list[str]) -> dict[str, list[str]]:
+    """Split changed paths into page / tooling / tests / docs / release-record."""
+    groups = {"page": [], "tools": [], "tests": [], "docs": [], "record": [], "other": []}
+    for path in sorted(paths):
+        if path.startswith("releases/") or path == "VERSION_LOG.md":
+            groups["record"].append(path)
+        elif path.startswith(PAGE_PREFIXES):
+            groups["page"].append(path)
+        elif path.startswith("tools/"):
+            groups["tools"].append(path)
+        elif path.startswith("tests/"):
+            groups["tests"].append(path)
+        elif path.startswith(("docs/", "README", "UNIQLO_Crawler")):
+            groups["docs"].append(path)
+        else:
+            groups["other"].append(path)
+    return groups
+
+
+def build_commit_message(record: dict, changes: dict[str, list[str]], override: str = "") -> str:
+    """Commit subject reflects data release + which page files changed."""
+    run_id = record.get("run_id") or ""
+    generated = record.get("generated_at") or ""
+    subject = override.strip() or f"release: {run_id} ({generated})"
+    if not override.strip() and changes.get("page"):
+        subject += f" · 页面改动 {len(changes['page'])} 项"
+
+    totals = record.get("totals") or {}
+    lines = [
+        subject,
+        "",
+        f"数据版本: {generated}",
+        f"商品: {totals.get('products', '—')}  变体: {record.get('total_records', '—')}",
+    ]
+    labels = [
+        ("page", "页面改动"),
+        ("tools", "工具改动"),
+        ("tests", "测试改动"),
+        ("docs", "文档改动"),
+        ("other", "其它改动"),
+    ]
+    for key, label in labels:
+        items = changes.get(key) or []
+        if not items:
+            continue
+        lines.append("")
+        lines.append(f"{label} ({len(items)}):")
+        lines.extend(f"  - {item}" for item in items[:40])
+        if len(items) > 40:
+            lines.append(f"  - … 还有 {len(items) - 40} 个文件")
+    notes = (record.get("notes") or "").strip()
+    if notes:
+        lines += ["", "备注:", f"  {notes}"]
+    return "\n".join(lines)
+
+
+def changed_paths(git: str, work: Path, env: dict[str, str]) -> list[str]:
+    """Files staged/changed compared with the previous main commit."""
+    completed = subprocess.run(
+        [git, "diff", "--cached", "--name-only"],
+        cwd=str(work), env=env, capture_output=True, text=True,
+    )
+    if completed.returncode != 0:
+        return []
+    return [line.strip() for line in completed.stdout.splitlines() if line.strip()]
 
 
 # ------------------------------------------------------------------------ git
@@ -358,6 +446,16 @@ def deploy_main(
             for item in secrets:
                 print(f"      {item}")
             return 1
+        initial = not remote_main
+        changes: dict[str, list[str]] = {}
+        if not dry_run:
+            # 先暂存源码，看看相对上一次发布改了哪些文件（用于 commit 信息/版本记录）
+            if run_git(git, ["add", "-A"], work, env) != 0:
+                return 1
+            if not initial:
+                changes = classify_changes(changed_paths(git, work, env))
+        record["changes"] = changes
+
         write_release_files(work, record, args.output_dir / "web")
         print(f"  写入版本记录：releases/{record['run_id']}/ 与 VERSION_LOG.md")
 
@@ -366,7 +464,10 @@ def deploy_main(
                   f"商品 {record.get('totals', {}).get('products')}  变体 {record.get('total_records')}")
             return 0
 
-        commit_message = args.message or f"release: {record['run_id']} ({record.get('generated_at')})"
+        commit_message = build_commit_message(record, changes, args.message)
+        if changes.get("page"):
+            print("  页面改动：" + ", ".join(changes["page"][:6]) +
+                  (f" 等 {len(changes['page'])} 个文件" if len(changes["page"]) > 6 else ""))
         identity = ["-c", "user.name=uniqlo-crawler", "-c", "user.email=crawler@localhost"]
         if run_git(git, ["add", "-A"], work, env) != 0:
             return 1
@@ -379,9 +480,11 @@ def deploy_main(
             [git, "tag", "-l", tag], cwd=str(work), env=env, capture_output=True, text=True
         ).stdout.strip()
         push_refs = [f"HEAD:refs/heads/{branch}"]
+        tag_pushed = False
         if not existing:
             if run_git(git, identity + ["tag", "-a", tag, "-m", commit_message], work, env) == 0:
                 push_refs.append(f"refs/tags/{tag}")
+                tag_pushed = True
         push_args = ["-c", "http.postBuffer=524288000", "-c", "http.version=HTTP/1.1",
                      "push", push_remote] + push_refs
         if run_git(git, push_args, work, env) != 0:
@@ -395,7 +498,7 @@ def deploy_main(
         if not server_sha or server_sha != local_sha:
             print(f"  ✗ 服务端 {branch} = {server_sha[:7] or '缺失'}，本地 = {local_sha[:7]}")
             return 1
-        print(f"  ✓ 服务端 {branch} = {server_sha[:7]}（{tag}{'，标签已推' if tag in push_refs[1] else ''}）")
+        print(f"  ✓ 服务端 {branch} = {server_sha[:7]}（{tag}{'，标签已推' if tag_pushed else ''}）")
     return 0
 
 
@@ -411,6 +514,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--skip-main", action="store_true", help="只推 gh-pages，不写 main 记录")
     parser.add_argument("--skip-remote-check", action="store_true")
     parser.add_argument("--token-env", default="", help="从哪个环境变量读 token（默认 GITHUB_TOKEN / GH_TOKEN）")
+    parser.add_argument("--proxy", default="auto",
+                        help="git/上传使用的代理：auto（默认：环境变量→系统代理→常见本地端口），"
+                             "也可以填 http://127.0.0.1:7897 或 none 直连")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv[1:])
 
@@ -427,7 +533,17 @@ def main(argv: list[str]) -> int:
 
     git = git_available()
     token, token_name = dw.token_from_env(args.token_env)
+    proxy_url, proxy_source = dw.detect_proxy(args.proxy)
+    if proxy_url:
+        # 让 git（clone / push / ls-remote）都走代理
+        dw.apply_proxy(os.environ, proxy_url)
+        print(f"\n== 使用代理 {proxy_url}（来源：{proxy_source}）==")
+    elif (args.proxy or "").strip().lower() in ("none", "off", "direct", "no", "false", "0"):
+        dw.clear_proxy(os.environ)
+        print("\n== 已关闭代理（直连）==")
     env = git_env(token)
+    if proxy_url:
+        dw.apply_proxy(env, proxy_url)
     push_remote = dw.with_token_user(args.remote) if token else args.remote
     if token:
         print(f"\n== 使用环境变量 {token_name} 里的 token 认证（不会出现在命令行/日志）==")
@@ -439,6 +555,7 @@ def main(argv: list[str]) -> int:
         pages_code = dw.deploy_github(
             web, args.remote, args.pages_branch, args.message, args.dry_run,
             check_only_remote=not args.skip_remote_check, token_env=args.token_env,
+            proxy=proxy_url if proxy_url else "none",
         )
         if pages_code != 0:
             print("\ngh-pages 推送失败，未写 main 记录（避免记录指向未发布的版本）。")

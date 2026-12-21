@@ -22,6 +22,7 @@ import argparse
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -191,7 +192,99 @@ def preflight(output_dir: Path, host: str) -> bool:
     return True
 
 
-def check_remote(git: str, remote: str, token: str = "") -> tuple[str, str]:
+PROXY_ENV_KEYS = (
+    "HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy", "HTTP_PROXY", "http_proxy",
+)
+# 常见的本地代理端口：Clash Verge / Clash Meta 默认 7897，Clash for Windows 7890，等
+COMMON_PROXY_PORTS = (7897, 7890, 7891, 7892, 1080, 10808, 10809, 20171, 2080)
+
+
+def _normalize_proxy(url: str) -> str:
+    value = (url or "").strip()
+    if value and "://" not in value:
+        value = "http://" + value
+    return value
+
+
+def _windows_system_proxy() -> str:
+    """Read the Windows "system proxy" (what Clash Verge sets when 系统代理 is on)."""
+    if os.name != "nt":
+        return ""
+    try:
+        import winreg  # type: ignore
+
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Internet Settings",
+        ) as key:
+            try:
+                enabled = winreg.QueryValueEx(key, "ProxyEnable")[0]
+            except OSError:
+                return ""
+            if not enabled:
+                return ""
+            try:
+                server = str(winreg.QueryValueEx(key, "ProxyServer")[0])
+            except OSError:
+                return ""
+        server = server.strip()
+        if not server:
+            return ""
+        if "=" in server:
+            parts = dict(item.split("=", 1) for item in server.split(";") if "=" in item)
+            server = parts.get("https") or parts.get("http") or next(iter(parts.values()), "")
+        return _normalize_proxy(server)
+    except Exception:  # noqa: BLE001 - 代理探测失败不应影响部署
+        return ""
+
+
+def _port_open(port: int, host: str = "127.0.0.1", timeout: float = 0.35) -> bool:
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def detect_proxy(explicit: str = "auto") -> tuple[str, str]:
+    """Find a proxy to use for git/upload commands.
+
+    Returns ``(proxy_url, source)``; ``proxy_url`` is ``""`` when no proxy should
+    be used. ``explicit`` may be ``auto`` (default), ``none``/``direct``, or a
+    proxy URL such as ``http://127.0.0.1:7897``.
+    """
+    value = (explicit or "auto").strip()
+    lowered = value.lower()
+    if lowered in ("none", "off", "direct", "no", "false", "0"):
+        return "", "disabled"
+    if lowered not in ("", "auto", "system", "on", "true", "1"):
+        return _normalize_proxy(value), "参数 --proxy"
+    for name in PROXY_ENV_KEYS:
+        env_value = os.environ.get(name)
+        if env_value:
+            return _normalize_proxy(env_value), f"环境变量 {name}"
+    system_proxy = _windows_system_proxy()
+    if system_proxy:
+        return system_proxy, "Windows 系统代理"
+    for port in COMMON_PROXY_PORTS:
+        if _port_open(port):
+            return f"http://127.0.0.1:{port}", f"本地代理端口 {port}"
+    return "", "none"
+
+
+def apply_proxy(env: dict[str, str], proxy_url: str) -> None:
+    if not proxy_url:
+        return
+    for key in PROXY_ENV_KEYS:
+        env[key] = proxy_url
+
+
+def clear_proxy(env: dict[str, str]) -> None:
+    for key in PROXY_ENV_KEYS:
+        env.pop(key, None)
+
+
+def check_remote(git: str, remote: str, token: str = "", proxy: str = "auto") -> tuple[str, str]:
     """Classify the remote before pushing.
 
     Returns ``(status, detail)`` where status is one of:
@@ -202,6 +295,11 @@ def check_remote(git: str, remote: str, token: str = "") -> tuple[str, str]:
     an empty repository, which is a perfectly valid first-deploy state.
     """
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    proxy_url, _source = detect_proxy(proxy)
+    if proxy_url:
+        apply_proxy(env, proxy_url)
+    elif (proxy or "").strip().lower() in ("none", "off", "direct", "no", "false", "0"):
+        clear_proxy(env)
     url = remote
     if token:
         url = with_token_user(remote)
@@ -246,6 +344,7 @@ def deploy_github(
     dry_run: bool,
     check_only_remote: bool = True,
     token_env: str = "",
+    proxy: str = "auto",
 ) -> int:
     if not remote:
         print("github 部署需要 --remote <git 仓库地址>")
@@ -284,9 +383,23 @@ def deploy_github(
             "   想免交互：先 $env:GITHUB_TOKEN = 'ghp_xxx'（只在本会话生效），再跑本命令。"
         )
 
+    explicit_proxy = (proxy or "").strip().lower() not in (
+        "", "auto", "system", "on", "true", "1", "none", "off", "direct", "no", "false", "0"
+    )
+    proxy_url, proxy_source = detect_proxy(proxy)
+    if proxy_url:
+        apply_proxy(os.environ, proxy_url)
+        apply_proxy(env, proxy_url)
+        if not explicit_proxy:
+            print(f"\n== 使用代理 {proxy_url}（来源：{proxy_source}）==")
+    elif (proxy or "").strip().lower() in ("none", "off", "direct", "no", "false", "0"):
+        clear_proxy(os.environ)
+        clear_proxy(env)
+        print("\n== 已关闭代理（直连）==")
+
     if check_only_remote and not dry_run:
         print("\n== 检查远程仓库 ==")
-        status, detail = check_remote(git, remote, token=token)
+        status, detail = check_remote(git, remote, token=token, proxy=proxy)
         if status == "ok":
             print(f"  {redact(remote)} 可访问（{detail}）")
         elif status == "empty":
@@ -447,6 +560,9 @@ def main(argv: list[str]) -> int:
                         help="跳过 git ls-remote 校验（离线或走代理时用）")
     parser.add_argument("--token-env", default="",
                         help="从哪个环境变量读 token（默认自动尝试 GITHUB_TOKEN / GH_TOKEN）")
+    parser.add_argument("--proxy", default="auto",
+                        help="上传用的代理：auto（默认：环境变量→系统代理→常见本地端口），"
+                             "也可以填 http://127.0.0.1:7897 或 none 直连")
     args = parser.parse_args(argv[1:])
 
     output_dir = (ROOT / args.output_dir).resolve()
@@ -469,6 +585,7 @@ def main(argv: list[str]) -> int:
             web, args.remote, args.branch, args.message, args.dry_run,
             check_only_remote=not args.skip_remote_check,
             token_env=args.token_env,
+            proxy=args.proxy,
         )
     return deploy_cloudflare(web, args.project, args.dry_run)
 

@@ -274,7 +274,15 @@ def download_missing_thumbnails(
 
     def fetch_once(url: str, path: Path) -> bool:
         try:
-            response = session.get(url, timeout=REQUEST_TIMEOUT, stream=True)
+            # 必须带上浏览器式的请求头：只带默认 UA 的请求会被 CN 图片源判成爬虫返回 567
+            referer = "https://www.uniqlo.cn/" if "uniqlo.cn" in url else "https://www.uniqlo.com/"
+            headers = {
+                "User-Agent": USER_AGENT,
+                "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+                "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+                "Referer": referer,
+            }
+            response = session.get(url, timeout=REQUEST_TIMEOUT, stream=True, headers=headers)
             if response.status_code != 200:
                 # 567/429/403：源站限流，本轮直接放弃，避免几小时的无效等待
                 if response.status_code in (403, 429, 567):
@@ -318,7 +326,9 @@ def download_missing_thumbnails(
         results = list(pool.map(work, targets))
     if blocked.is_set() and logger:
         logger.warning(
-            "图片源返回 567/429，已中止本轮下载（已完成的文件保留）；稍后重跑即可补齐"
+            "图片源返回 567/429，已中止本轮下载（已完成的文件保留）。"
+            "请求已带浏览器 Referer/User-Agent；仍被拦截通常是源站临时限流，"
+            "稍后重跑即可补齐（也可换一个代理节点/出口 IP 再试）"
         )
     failed = [key for key, ok in results if not ok]
     for key in failed:

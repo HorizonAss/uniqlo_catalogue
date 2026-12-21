@@ -10,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools.publish import (  # noqa: E402
     _should_skip,
+    build_commit_message,
+    classify_changes,
     collect_release,
     find_secrets,
     release_stamp,
@@ -96,3 +98,54 @@ def test_collect_release_and_render(tmp_path):
     assert "| 发布 (UTC) |" in log
     assert record["run_id"] in log
     assert "releases/20261213T090614Z-1.0.0/release.md" in log
+
+
+def test_classify_changes_groups():
+    groups = classify_changes([
+        "src/web_assets/app.js",
+        "src/web_assets/styles.css",
+        "src/web_catalog.py",
+        "tools/publish.py",
+        "tests/test_publish.py",
+        "README.md",
+        "releases/20261213T090614Z-1.0.0/release.json",
+        "src/main.py",
+    ])
+    assert groups["page"] == [
+        "src/web_assets/app.js", "src/web_assets/styles.css", "src/web_catalog.py"
+    ]
+    assert groups["tools"] == ["tools/publish.py"]
+    assert groups["tests"] == ["tests/test_publish.py"]
+    assert groups["docs"] == ["README.md"]
+    assert groups["record"] == ["releases/20261213T090614Z-1.0.0/release.json"]
+    assert groups["other"] == ["src/main.py"]
+
+
+def test_commit_message_lists_page_changes(tmp_path):
+    web = make_web(tmp_path)
+    record = collect_release(web, "")
+    changes = classify_changes(["src/web_assets/app.js", "tools/publish.py"])
+    message = build_commit_message(record, changes)
+    subject = message.splitlines()[0]
+    assert subject == "release: 20261213T090614Z-1.0.0 (2026-12-13T09:09:45Z) · 页面改动 1 项"
+    assert "页面改动 (1):" in message
+    assert "  - src/web_assets/app.js" in message
+    assert "工具改动 (1):" in message
+    # 无页面改动时保持原来的标题
+    plain = build_commit_message(record, {})
+    assert plain.splitlines()[0] == "release: 20261213T090614Z-1.0.0 (2026-12-13T09:09:45Z)"
+
+
+def test_commit_message_honours_override(tmp_path):
+    web = make_web(tmp_path)
+    record = collect_release(web, "note")
+    message = build_commit_message(record, classify_changes(["src/web_assets/app.js"]), override="feat(web): 新版卡片")
+    assert message.splitlines()[0] == "feat(web): 新版卡片"
+    assert "src/web_assets/app.js" in message
+
+def test_detect_proxy_modes():
+    from tools.deploy_web import detect_proxy
+    assert detect_proxy("none") == ("", "disabled")
+    assert detect_proxy("off")[0] == ""
+    assert detect_proxy("127.0.0.1:7897")[0] == "http://127.0.0.1:7897"
+    assert detect_proxy("http://127.0.0.1:7890")[0] == "http://127.0.0.1:7890"
