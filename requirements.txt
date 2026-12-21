@@ -1,0 +1,16 @@
+# Runtime dependencies for the UNIQLO four-market crawler.
+# Python 3.11+ (tested on 3.12). All packages ship Windows/macOS/Linux wheels,
+# so no C compiler or Visual Studio Build Tools are needed.
+#
+#   python -m venv .venv
+#   .venv\Scripts\activate          # Windows
+#   source .venv/bin/activate        # macOS / Linux
+#   pip install -r requirements.txt
+requests>=2.31,<3        # HTTP client (fetcher.py)
+PyYAML>=6.0,<7           # config/markets.yaml (config.py)
+openpyxl>=3.1,<4         # Excel workbook (workbook.py) + tools/inspect_output.py
+Pillow>=10,<13           # 缩略图打包时降采样到 260px（不装也能跑，只是图片更大）
+# openpyxl itself pulls in et_xmlfile automatically.
+#
+# Not required: pandas, lxml, beautifulsoup4, tenacity. The crawler parses JSON
+# from the official APIs and uses only the standard library for XML/logging/retry.

@@ -1,0 +1,34 @@
+{
+ "data": [
+  {
+   "title": "女装",
+   "pk": 515740,
+   "sort": 1,
+   "type": "T",
+   "link": "/newL2_women0626.html",
+   "list": [
+    {
+     "title": "外套",
+     "pk": 1346974,
+     "link": "/c/2wouter.html",
+     "type": "D",
+     "parentId": 515740
+    },
+    {
+     "title": "T恤 · 卫衣 · 摇粒绒系列",
+     "pk": 1346940,
+     "link": "/c/2wmnstops.html",
+     "type": "D",
+     "parentId": 515740
+    },
+    {
+     "title": "摇粒绒",
+     "pk": 1372680,
+     "link": "/c/3wfleece.html",
+     "type": "D",
+     "parentId": 515740
+    }
+   ]
+  }
+ ]
+}

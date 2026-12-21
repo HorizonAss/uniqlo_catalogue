@@ -1,0 +1,157 @@
+{
+ "status": "ok",
+ "result": {
+  "l2s": [
+   {
+    "color": {
+     "code": "COL09",
+     "displayCode": "09"
+    },
+    "communicationCode": "487518-09-001-000",
+    "pld": {
+     "code": "PTB000",
+     "displayCode": "000"
+    },
+    "size": {
+     "code": "SMA001",
+     "displayCode": "001"
+    },
+    "l2Id": "09465628",
+    "alterations": {},
+    "sales": true,
+    "salesType": "NORMAL",
+    "searchInStoresAvailable": true,
+    "isReturnable": true,
+    "flags": {
+     "priceFlags": [],
+     "productFlags": []
+    }
+   },
+   {
+    "color": {
+     "code": "COL09",
+     "displayCode": "09"
+    },
+    "communicationCode": "487518-09-002-000",
+    "pld": {
+     "code": "PTB000",
+     "displayCode": "000"
+    },
+    "size": {
+     "code": "SMA002",
+     "displayCode": "002"
+    },
+    "l2Id": "09465629",
+    "alterations": {},
+    "sales": true,
+    "salesType": "NORMAL",
+    "searchInStoresAvailable": true,
+    "isReturnable": true,
+    "flags": {
+     "priceFlags": [],
+     "productFlags": []
+    }
+   },
+   {
+    "color": {
+     "code": "COL09",
+     "displayCode": "09"
+    },
+    "communicationCode": "487518-09-003-000",
+    "pld": {
+     "code": "PTB000",
+     "displayCode": "000"
+    },
+    "size": {
+     "code": "SMA003",
+     "displayCode": "003"
+    },
+    "l2Id": "09465630",
+    "alterations": {},
+    "sales": true,
+    "salesType": "NORMAL",
+    "searchInStoresAvailable": true,
+    "isReturnable": true,
+    "flags": {
+     "priceFlags": [],
+     "productFlags": []
+    }
+   }
+  ],
+  "bookingCenters": [
+   {
+    "id": "124769"
+   }
+  ],
+  "stocks": {
+   "09465628": {
+    "statusCode": "IN_STOCK",
+    "quantity": 11,
+    "transitStatus": "NO_TRANSIT",
+    "backInStock": false,
+    "disableSizeChip": false,
+    "transitLocalized": "",
+    "statusLocalized": "In stock",
+    "isDCStock": false
+   },
+   "09465629": {
+    "statusCode": "IN_STOCK",
+    "quantity": 11,
+    "transitStatus": "NO_TRANSIT",
+    "backInStock": false,
+    "disableSizeChip": false,
+    "transitLocalized": "",
+    "statusLocalized": "In stock",
+    "isDCStock": false
+   },
+   "09465630": {
+    "statusCode": "OUT_OF_STOCK",
+    "quantity": 0,
+    "transitStatus": "NO_TRANSIT",
+    "backInStock": false,
+    "disableSizeChip": true,
+    "transitLocalized": "",
+    "statusLocalized": "Out of stock",
+    "isDCStock": false
+   }
+  },
+  "prices": {
+   "09465628": {
+    "base": {
+     "currency": {
+      "code": "GBP",
+      "symbol": "£"
+     },
+     "value": 59.9
+    },
+    "promo": null,
+    "isDualPrice": false,
+    "taxPolicy": "INCLUSIVE"
+   },
+   "09465629": {
+    "base": {
+     "currency": {
+      "code": "GBP",
+      "symbol": "£"
+     },
+     "value": 59.9
+    },
+    "promo": null,
+    "isDualPrice": false,
+    "taxPolicy": "INCLUSIVE"
+   },
+   "09465630": {
+    "base": {
+     "currency": {
+      "code": "GBP",
+      "symbol": "£"
+     },
+     "value": 59.9
+    },
+    "promo": null,
+    "isDualPrice": false,
+    "taxPolicy": "INCLUSIVE"
+   }
+  }
+ }
+}

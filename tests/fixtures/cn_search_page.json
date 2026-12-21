@@ -1,0 +1,1247 @@
+{
+ "msgCode": null,
+ "msg": null,
+ "resp": [
+  [
+   {
+    "item": [
+     "女装",
+     "男装"
+    ],
+    "name": "适用性别"
+   },
+   {
+    "item": [
+     [
+      {
+       "sizeValue": "XS",
+       "sizeCode": "SMA002",
+       "sizeNoSuffix": "002"
+      },
+      {
+       "sizeValue": "S",
+       "sizeCode": "SMA003",
+       "sizeNoSuffix": "003"
+      },
+      {
+       "sizeValue": "M",
+       "sizeCode": "SMA004",
+       "sizeNoSuffix": "004"
+      },
+      {
+       "sizeValue": "L",
+       "sizeCode": "SMA005",
+       "sizeNoSuffix": "005"
+      },
+      {
+       "sizeValue": "XL",
+       "sizeCode": "SMA006",
+       "sizeNoSuffix": "006"
+      },
+      {
+       "sizeValue": "XXL",
+       "sizeCode": "SMA007",
+       "sizeNoSuffix": "007"
+      },
+      {
+       "sizeValue": "3XL",
+       "sizeCode": "SMA008",
+       "sizeNoSuffix": "008"
+      },
+      {
+       "sizeValue": "4XL",
+       "sizeCode": "SMA009",
+       "sizeNoSuffix": "009"
+      }
+     ]
+    ],
+    "name": "尺码"
+   },
+   {
+    "item": [
+     {
+      "colorName": "白色系",
+      "objectVersionNumber": 6,
+      "background": "#FFFFFF",
+      "colorNo": "COL01",
+      "fontColor": "#000000"
+     },
+     {
+      "colorName": "灰色系",
+      "objectVersionNumber": 6,
+      "background": "#D4D4D4",
+      "colorNo": "COL04",
+      "fontColor": "#000000"
+     },
+     {
+      "colorName": "黑色系",
+      "objectVersionNumber": 6,
+      "background": "#262626",
+      "colorNo": "COL09",
+      "fontColor": "#FFFFFF"
+     },
+     {
+      "colorName": "粉色系",
+      "objectVersionNumber": 6,
+      "background": "#F5BCC1",
+      "colorNo": "COL11",
+      "fontColor": "#000000"
+     },
+     {
+      "colorName": "红色系",
+      "objectVersionNumber": 6,
+      "background": "#E82525",
+      "colorNo": "COL19",
+      "fontColor": "#000000"
+     },
+     {
+      "colorName": "橙色系",
+      "objectVersionNumber": 6,
+      "background": "#F2A427",
+      "colorNo": "COL20",
+      "fontColor": "#000000"
+     },
+     {
+      "colorName": "米色系",
+      "objectVersionNumber": 6,
+      "background": "#E6E2CC",
+      "colorNo": "COL31",
+      "fontColor": "#000000"
+     },
+     {
+      "colorName": "棕色系",
+      "objectVersionNumber": 6,
+      "background": "#714E38",
+      "colorNo": "COL35",
+      "fontColor": "#FFFFFF"
+     },
+     {
+      "colorName": "黄色系",
+      "objectVersionNumber": 6,
+      "background": "#FFFD53",
+      "colorNo": "COL48",
+      "fontColor": "#000000"
+     },
+     {
+      "colorName": "绿色系",
+      "objectVersionNumber": 6,
+      "background": "#2F8C2A",
+      "colorNo": "COL55",
+      "fontColor": "#FFFFFF"
+     },
+     {
+      "colorName": "蓝色系",
+      "objectVersionNumber": 6,
+      "background": "#2D58CF",
+      "colorNo": "COL62",
+      "fontColor": "#FFFFFF"
+     },
+     {
+      "colorName": "紫色系",
+      "objectVersionNumber": 6,
+      "background": "#6D2B7A",
+      "colorNo": "COL76",
+      "fontColor": "#FFFFFF"
+     },
+     {
+      "colorName": "其他",
+      "objectVersionNumber": 0,
+      "background": "#FFFFFF",
+      "colorNo": "COL99",
+      "fontColor": "#000000"
+     }
+    ],
+    "name": "颜色"
+   },
+   {
+    "item": [
+     ""
+    ],
+    "name": "材质"
+   },
+   {
+    "item": [
+     "2026年秋季",
+     "2026年夏季",
+     "2025年秋季",
+     "2026年春季",
+     " 2026年秋季",
+     "2024年冬季",
+     "2026年冬季",
+     "2025年冬季"
+    ],
+    "name": "上市季节"
+   },
+   {
+    "item": [
+     {
+      "name_zh": "SD20261019",
+      "lastUpdateDate": "2026-10-19 14:30:54.0",
+      "sort": "1",
+      "name_en": "SD20261019"
+     },
+     {
+      "name_zh": "限时特优",
+      "name_en": "time_doptimal"
+     },
+     {
+      "name_zh": "新作商品",
+      "name_en": "new_product"
+     },
+     {
+      "name_zh": "超值精选",
+      "name_en": "concessional_rate"
+     },
+     {
+      "name_zh": "支持门店自提",
+      "name_en": "pickUp"
+     }
+    ],
+    "name": "商品标识"
+   },
+   {
+    "item": [
+     {
+      "categorySequence": 998,
+      "categoryCode": "1111WOMEN",
+      "categoryName": "女装全商品",
+      "childs": [
+       {
+        "categorySequence": 200,
+        "categoryCode": "2wouter",
+        "categoryName": "外套",
+        "childs": [
+         {
+          "categorySequence": 301,
+          "categoryCode": "3wscasuotr",
+          "categoryName": "休闲外套",
+          "childs": [
+           {
+            "categorySequence": 401,
+            "categoryCode": "4210011663",
+            "categoryName": "休闲茄克",
+            "childs": null
+           },
+           {
+            "categorySequence": 402,
+            "categoryCode": "4210011534",
+            "categoryName": "连帽外套",
+            "childs": null
+           },
+           {
+            "categorySequence": 403,
+            "categoryCode": "4210012439",
+            "categoryName": "摇粒绒外套",
+            "childs": null
+           },
+           {
+            "categorySequence": 404,
+            "categoryCode": "4210011795",
+            "categoryName": "防紫外线外套",
+            "childs": null
+           },
+           {
+            "categorySequence": 405,
+            "categoryCode": "4210011995",
+            "categoryName": "男女同款",
+            "childs": null
+           }
+          ]
+         },
+         {
+          "categorySequence": 302,
+          "categoryCode": "3waircoat",
+          "categoryName": "新世代科技棉服",
+          "childs": [
+           {
+            "categorySequence": 401,
+            "categoryCode": "4210012162",
+            "categoryName": "连帽外套",
+            "childs": null
+           },
+           {
+            "categorySequence": 402,
+            "categoryCode": "4210012163",
+            "categoryName": "茄克",
+            "childs": null
+           },
+           {
+            "categorySequence": 403,
+            "categoryCode": "4210012159",
+            "categoryName": "背心",
+            "childs": null
+           },
+           {
+            "categorySequence": 998,
+            "categoryCode": "4210012416",
+            "categoryName": "男女同款",
+            "childs": null
+           }
+          ]
+         },
+         {
+          "categorySequence": 303,
+          "categoryCode": "3wdownotr",
+          "categoryName": "羽绒服",
+          "childs": [
+           {
+            "categorySequence": 401,
+            "categoryCode": "4210010925",
+            "categoryName": "高级轻型羽绒服",
+            "childs": null
+           },
+           {
+            "categorySequence": 402,
+            "categoryCode": "4210012444",
+            "categoryName": "两面穿款",
+            "childs": null
+           },
+           {
+            "categorySequence": 403,
+            "categoryCode": "4210011532",
+            "categoryName": "无缝款",
+            "childs": null
+           },
+           {
+            "categorySequence": 404,
+            "categoryCode": "4210011576",
+            "categoryName": "茄克",
+            "childs": null
+           },
+           {
+            "categorySequence": 405,
+            "categoryCode": "4210011533",
+            "categoryName": "大衣",
+            "childs": null
+           },
+           {
+            "categorySequence": 406,
+            "categoryCode": "4210012203",
+            "categoryName": "男女同款",
+            "childs": null
+           }
+          ]
+         },
+         {
+          "categorySequence": 304,
+          "categoryCode": "3wkqgwt",
+          "categoryName": "空气感快干外套",
+          "childs": [
+           {
+            "categorySequence": 401,
+            "categoryCode": "4210012119",
+            "categoryName": "快干弹力轻型茄克",
+            "childs": null
+           }
+          ]
+         },
+         {
+          "categorySequence": 305,
+          "categoryCode": "3w1topcoat",
+          "categoryName": "大衣",
+          "childs": [
+           {
+            "categorySequence": 401,
+            "categoryCode": "4210011941",
+            "categoryName": "短大衣",
+            "childs": null
+           },
+           {
+            "categorySequence": 402,
+            "categoryCode": "4210011945",
+            "categoryName": "长大衣",
+            "childs": null
+           },
+           {
+            "categorySequence": 403,
+            "categoryCode": "4210012282",
+            "categoryName": "风衣",
+            "childs": null
+           },
+           {
+            "categorySequence": 404,
+            "categoryCode": "4210011944",
+            "categoryName": "羽绒大衣",
+            "childs": null
+           },
+           {
+            "categorySequence": 405,
+            "categoryCode": "4210012438",
+            "categoryName": "男女同款",
+            "childs": null
+           }
+          ]
+         },
+         {
+          "categorySequence": 306,
+          "categoryCode": "3wjiake",
+          "categoryName": "西装外套",
+          "childs": [
+           {
+            "categorySequence": 401,
+            "categoryCode": "4210012051",
+            "categoryName": "休闲西装",
+            "childs": null
+           },
+           {
+            "categorySequence": 403,
+            "categoryCode": "4210012031",
+            "categoryName": "其他",
+            "childs": null
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "name": "品类"
+   }
+  ],
+  [
+   {
+    "maxSize4zhCN": "4XL",
+    "minSize4zhCN": "3XL",
+    "originPrice": 499.0,
+    "designScore": 1,
+    "sales": 7965,
+    "productName": "男装/男女同款 快干弹力轻型茄克/格纹 482225  超值精选 门店自提 4XL,3XL 天灰色,",
+    "firstRank": 1,
+    "score": 4.7619047,
+    "name4zhCN": "快干弹力轻型茄克/格纹",
+    "last3Code": "000",
+    "maxVaryPrice": 149.0,
+    "isPresale": 0,
+    "productName4zhCN": "男装/男女同款 快干弹力轻型茄克/格纹 482225  超值精选 门店自提 4XL,3XL 天灰色,",
+    "mainPic": "/hmall/test/u0000000070233/main/first/561/1.jpg",
+    "season": "2026年夏季",
+    "minSize": "3XL",
+    "stock": "Y",
+    "material4zhCN": "",
+    "new": 1768147200000,
+    "season4zhCN": "2026年夏季",
+    "colorPic": [
+     "/hmall/test/u0000000070233/sku/225/COL05.jpg"
+    ],
+    "styleText4zhCN": [
+     "05 天灰色"
+    ],
+    "priceColor": "red",
+    "isOrdinary": 1,
+    "size": [
+     "SMA009",
+     "SMA008"
+    ],
+    "evaluationCount": 42,
+    "minPrice": 149.0,
+    "name": "快干弹力轻型茄克/格纹",
+    "overall": 0.0,
+    "maxPrice": 149.0,
+    "colorNums": [
+     "COL05"
+    ],
+    "isAutoList": 0,
+    "code": "482225",
+    "preSaleName": "",
+    "maxSize": "4XL",
+    "monthlySales": 187144,
+    "identity": [
+     "concessional_rate",
+     "pickUp"
+    ],
+    "cateSequence": [
+     {
+      "cateSort": "998200302998",
+      "cateCode": "SALE"
+     },
+     {
+      "cateSort": "998999999999",
+      "cateCode": "ALL"
+     },
+     {
+      "cateSort": "998200304401",
+      "cateCode": "4310011256"
+     },
+     {
+      "cateSort": "998200998999",
+      "cateCode": "IBYBT0529"
+     },
+     {
+      "cateSort": "998200302998",
+      "cateCode": "SALE_M"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "3wscasuotr"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "2wouter"
+     },
+     {
+      "cateSort": "998200304401",
+      "cateCode": "1111MEN"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "1111WOMEN"
+     },
+     {
+      "cateSort": "998200304401",
+      "cateCode": "3msation"
+     },
+     {
+      "cateSort": "998200304401",
+      "cateCode": "2mouterwr"
+     },
+     {
+      "cateSort": "998200302998",
+      "cateCode": "mbnz-m1"
+     },
+     {
+      "cateSort": "998200302998998200998999",
+      "cateCode": "UNIQLOTOP"
+     },
+     {
+      "cateSort": "998200998999",
+      "cateCode": "BYBT0529"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "4210011995"
+     }
+    ],
+    "prices": [
+     149.0
+    ],
+    "omsProductCode": "482225000",
+    "searchScore": 50.0,
+    "productStoreStockFlag": "N",
+    "gender4zhCN": "男装",
+    "chipPic": [
+     "/hmall/test/u0000000070233/chip/22/COL05.jpg"
+    ],
+    "fabricScore": 1,
+    "styleText": [
+     "05 天灰色"
+    ],
+    "stores": [],
+    "sex": "男装/男女同款",
+    "minVaryPrice": 149.0,
+    "label": "concessional_rate",
+    "categoryCode": [
+     "SALE_M",
+     "2mouterwr",
+     "3wscasuotr",
+     "3msation",
+     "SALE",
+     "BYBT0529",
+     "4210011995",
+     "UNIQLOTOP",
+     "ALL",
+     "2wouter",
+     "1111WOMEN",
+     "1111MEN",
+     "mbnz-m1",
+     "4310011256",
+     "IBYBT0529"
+    ],
+    "sex4zhCN": "男装/男女同款",
+    "timeLimitedBegin": 1780012800000,
+    "productCode": "u0000000070233",
+    "material": "",
+    "timeLimitedEnd": 1780588799000,
+    "sizeScore": 0,
+    "searchWord": [
+     "茄",
+     "48",
+     "精选",
+     "超",
+     "男有款",
+     "弹力",
+     "选",
+     "弹力带",
+     "型",
+     "同",
+     "灰色",
+     "男女",
+     "中性",
+     "81灰色",
+     "店",
+     "力",
+     "速干",
+     "4xl",
+     "天",
+     "孩他爸",
+     "轻飘",
+     "孩他爹",
+     "容易变干",
+     "回弹力",
+     "超值精选",
+     "3",
+     "老舅",
+     "4",
+     "男式",
+     "老头子",
+     "自提",
+     "男",
+     "天灰色",
+     "老爷们",
+     "弹",
+     "夹克",
+     "纹",
+     "格",
+     "值",
+     "门店",
+     "款",
+     "精",
+     "xxxxl",
+     "25",
+     "装",
+     "有弹力",
+     "男生",
+     "超值",
+     "克",
+     "xxxl",
+     "老爷们儿",
+     "孩儿他爸",
+     "提",
+     "孩儿他爹",
+     "快干性",
+     "genderless",
+     "茄克",
+     "有弹性",
+     "05天灰色",
+     "男装",
+     "轻型",
+     "03灰色",
+     "3xl",
+     "弹力面料",
+     "门",
+     "男款",
+     "自",
+     "快",
+     "男女同款",
+     "快干",
+     "l",
+     "男人",
+     "快速变干",
+     "482225",
+     "格纹",
+     "灰",
+     "偏大码",
+     "干",
+     "色",
+     "女",
+     "xl",
+     "男子",
+     "菱纹",
+     "轻",
+     "老叔",
+     "吸湿排汗",
+     "可机洗",
+     "弹性",
+     "弹力",
+     "外套",
+     "休闲",
+     "灰色",
+     "优衣库",
+     "商务",
+     "晚宴",
+     "男士",
+     "通勤",
+     "ml",
+     "面试",
+     "上班",
+     "舞会",
+     "设计",
+     "斯文",
+     "xlxxl",
+     "天灰色",
+     "西装",
+     "夹克",
+     "利落",
+     "xxxxl",
+     "初秋",
+     "折扣",
+     "春秋",
+     "职场风",
+     "xxxl",
+     "换季",
+     "正装",
+     "春季",
+     "服装",
+     "xss",
+     "sm",
+     "空气感",
+     "男装",
+     "lxl",
+     "citywalk",
+     "轻型",
+     "轻熟风",
+     "松紧",
+     "魅力",
+     "都市风",
+     "l",
+     "快干",
+     "m",
+     "xxl",
+     "高智感",
+     "格纹",
+     "上装",
+     "s",
+     "xl",
+     "收腰",
+     "xs"
+    ]
+   },
+   {
+    "maxSize4zhCN": "4XL",
+    "minSize4zhCN": "XS",
+    "originPrice": 299.0,
+    "designScore": 1,
+    "sales": 44,
+    "productName": "男装/男女同款 便携式防紫外线连帽外套 486164  门店自提 M,3XL,XS,XL,XXL,L,S,4XL 黑色,灰色,黑色,灰色,",
+    "firstRank": 1,
+    "score": 5.0,
+    "name4zhCN": "便携式防紫外线连帽外套",
+    "last3Code": "100",
+    "maxVaryPrice": 299.0,
+    "isPresale": 0,
+    "productName4zhCN": "男装/男女同款 便携式防紫外线连帽外套 486164  门店自提 M,3XL,XS,XL,XXL,L,S,4XL 黑色,灰色,黑色,灰色,",
+    "mainPic": "/hmall/test/u0000000076720/main/first/561/1.jpg",
+    "season": " 2026年秋季",
+    "minSize": "XS",
+    "stock": "Y",
+    "material4zhCN": "",
+    "new": 1778428800000,
+    "season4zhCN": " 2026年秋季",
+    "colorPic": [
+     "/hmall/test/u0000000076720/sku/225/COL03.jpg",
+     "/hmall/test/u0000000076720/sku/225/COL09.jpg",
+     "/hmall/test/u0000000076720/sku/225/COL98.jpg",
+     "/hmall/test/u0000000076720/sku/225/COL99.jpg"
+    ],
+    "styleText4zhCN": [
+     "482210/09黑色",
+     "486164/03灰色",
+     "486164/09黑色",
+     "482210/03灰色"
+    ],
+    "priceColor": "black",
+    "isOrdinary": 1,
+    "size": [
+     "SMA004",
+     "SMA008",
+     "SMA002",
+     "SMA006",
+     "SMA007",
+     "SMA005",
+     "SMA003",
+     "SMA009"
+    ],
+    "evaluationCount": 2,
+    "minPrice": 299.0,
+    "name": "便携式防紫外线连帽外套",
+    "overall": 0.0,
+    "maxPrice": 299.0,
+    "colorNums": [
+     "COL98",
+     "COL03",
+     "COL09",
+     "COL99"
+    ],
+    "isAutoList": 0,
+    "code": "486164",
+    "preSaleName": "",
+    "maxSize": "4XL",
+    "monthlySales": 19734,
+    "identity": [
+     "pickUp"
+    ],
+    "cateSequence": [
+     {
+      "cateSort": "998999999999",
+      "cateCode": "ALL"
+     },
+     {
+      "cateSort": "998200301401",
+      "cateCode": "4310011300"
+     },
+     {
+      "cateSort": "998200301402",
+      "cateCode": "4310011303"
+     },
+     {
+      "cateSort": "998200301402",
+      "cateCode": "4310011138"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "4310010823"
+     },
+     {
+      "cateSort": "998200301401998200301402",
+      "cateCode": "3mcoat"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "3wscasuotr"
+     },
+     {
+      "cateSort": "998200301401",
+      "cateCode": "3mtopcoat"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "2wouter"
+     },
+     {
+      "cateSort": "998200301401998200301402998200301405",
+      "cateCode": "1111MEN"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "1111WOMEN"
+     },
+     {
+      "cateSort": "998200301401",
+      "cateCode": "2msuncare"
+     },
+     {
+      "cateSort": "998200301402998200301405",
+      "cateCode": "2mouterwr"
+     },
+     {
+      "cateSort": "998200999999",
+      "cateCode": "recycled"
+     },
+     {
+      "cateSort": "998200301401998200301402",
+      "cateCode": "2mset"
+     },
+     {
+      "cateSort": "998200301402998200301405",
+      "cateCode": "3mcasoter"
+     },
+     {
+      "cateSort": "998200998999",
+      "cateCode": "BYBT"
+     },
+     {
+      "cateSort": "998200998999",
+      "cateCode": "IBYBT"
+     },
+     {
+      "cateSort": "998200998999998200999999",
+      "cateCode": "UNIQLOTOP"
+     },
+     {
+      "cateSort": "998200301401",
+      "cateCode": "4310011187"
+     },
+     {
+      "cateSort": "998200301405",
+      "cateCode": "4210011995"
+     }
+    ],
+    "prices": [
+     299.0
+    ],
+    "omsProductCode": "486164100",
+    "searchScore": 100.0,
+    "productStoreStockFlag": "N",
+    "gender4zhCN": "男装",
+    "chipPic": [
+     "/hmall/test/u0000000076720/chip/22/COL03.jpg",
+     "/hmall/test/u0000000076720/chip/22/COL09.jpg",
+     "/hmall/test/u0000000076720/chip/22/COL98.jpg",
+     "/hmall/test/u0000000076720/chip/22/COL99.jpg"
+    ],
+    "fabricScore": 1,
+    "styleText": [
+     "482210/09黑色",
+     "486164/03灰色",
+     "486164/09黑色",
+     "482210/03灰色"
+    ],
+    "stores": [
+     "131095",
+     "101435",
+     "124111",
+     "117806",
+     "114530",
+     "103264",
+     "105403",
+     "122710",
+     "130132",
+     "132798",
+     "124248",
+     "107004"
+    ],
+    "sex": "男装/男女同款",
+    "minVaryPrice": 299.0,
+    "label": "",
+    "categoryCode": [
+     "4310010823",
+     "3mcoat",
+     "2mouterwr",
+     "recycled",
+     "3wscasuotr",
+     "4310011138",
+     "2msuncare",
+     "4310011187",
+     "4310011303",
+     "BYBT",
+     "4210011995",
+     "IBYBT",
+     "UNIQLOTOP",
+     "ALL",
+     "3mcasoter",
+     "2wouter",
+     "1111MEN",
+     "1111WOMEN",
+     "4310011300",
+     "3mtopcoat",
+     "2mset"
+    ],
+    "sex4zhCN": "男装/男女同款",
+    "productCode": "u0000000076720",
+    "material": "",
+    "sizeScore": 0,
+    "searchWord": [
+     "48",
+     "外衣",
+     "男有款",
+     "外套",
+     "易携",
+     "482210",
+     "同",
+     "灰色",
+     "连帽",
+     "式",
+     "男女",
+     "中性",
+     "81灰色",
+     "外",
+     "店",
+     "外衫",
+     "褂子",
+     "09黑色",
+     "便携式",
+     "2xl",
+     "方便携带",
+     "外褂",
+     "4xl",
+     "孩他爸",
+     "紫",
+     "hood",
+     "孩他爹",
+     "防",
+     "特小码",
+     "3",
+     "老舅",
+     "4",
+     "紫外线",
+     "男式",
+     "老头子",
+     "自提",
+     "男",
+     "老爷们",
+     "携",
+     "61",
+     "随身携带",
+     "帽",
+     "门店",
+     "款",
+     "64",
+     "便",
+     "线",
+     "xxxxl",
+     "紫外",
+     "装",
+     "防紫外线",
+     "男生",
+     "特大码",
+     "xxxl",
+     "老爷们儿",
+     "孩儿他爸",
+     "提",
+     "孩儿他爹",
+     "便携",
+     "特大号",
+     "黑",
+     "黑色",
+     "genderless",
+     "套",
+     "486164",
+     "81黑色",
+     "偏小码",
+     "带帽",
+     "外搭",
+     "连",
+     "外披",
+     "男装",
+     "03灰色",
+     "外线",
+     "3xl",
+     "门",
+     "男款",
+     "自",
+     "兜帽",
+     "男女同款",
+     "l",
+     "男人",
+     "m",
+     "xxl",
+     "灰",
+     "偏大码",
+     "防晒",
+     "色",
+     "女",
+     "s",
+     "xl",
+     "男子",
+     "xs",
+     "老叔",
+     "可机洗",
+     "弹性",
+     "外套",
+     "灰色",
+     "连帽",
+     "优衣库",
+     "贴身版",
+     "男士",
+     "ml",
+     "皮肤衣",
+     "uv",
+     "便携式",
+     "upf50",
+     "抗沾湿",
+     "upf",
+     "薄款",
+     "深色",
+     "纯色",
+     "罩衫",
+     "外出",
+     "海边",
+     "设计",
+     "户外",
+     "xlxxl",
+     "xxxxl",
+     "防晒衣",
+     "无内胆",
+     "春秋",
+     "xxxl",
+     "换季",
+     "秋冬",
+     "防水",
+     "春季",
+     "黑色",
+     "服装",
+     "xss",
+     "sm",
+     "不可烘干",
+     "男装",
+     "lxl",
+     "贴身",
+     "宽松",
+     "度假",
+     "l",
+     "m",
+     "xxl",
+     "防晒服",
+     "防晒",
+     "上装",
+     "s",
+     "xl",
+     "秋季",
+     "耐久性",
+     "xs"
+    ]
+   }
+  ],
+  {
+   "productSum": 100,
+   "pageSize": 20
+  },
+  [
+   {
+    "objectVersionNumber": 5190,
+    "categoryLevel": 1,
+    "categorySequence": 998,
+    "categoryCode": "1111WOMEN",
+    "categoryName": "女装全商品",
+    "isSpecialCategory": "N"
+   },
+   {
+    "objectVersionNumber": 2944,
+    "categoryLevel": 2,
+    "imageUrl": "https://www.uniqlo.cn/hmall/test/category/20260804160036/2wouter.jpg",
+    "categorySequence": 200,
+    "parentCategoryCode": "1111WOMEN",
+    "categoryCode": "2wouter",
+    "categoryName": "外套",
+    "isSpecialCategory": "N"
+   }
+  ],
+  [
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wacesorie",
+    "categoryName": "配件",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wairism",
+    "categoryName": "AIRism系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wbottoms",
+    "categoryName": "裤装",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wdrsnskrt",
+    "categoryName": "连衣裙 · 半身裙",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wflax",
+    "categoryName": "麻系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wheattech",
+    "categoryName": "HEATTECH吸湿发热衣",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2winteract",
+    "categoryName": "合作系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wloungewr",
+    "categoryName": "起居系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wmnsinner",
+    "categoryName": "内衣 · 内裤 · 袜子",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wmnsknit",
+    "categoryName": "针织衫 · 开衫",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wmnstops",
+    "categoryName": "T恤 · 卫衣 · 摇粒绒系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wmsyunfu",
+    "categoryName": "孕妇装系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wnhus",
+    "categoryName": "全新居家 · 内衣系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wouter",
+    "categoryName": "外套",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wset",
+    "categoryName": "生活运动系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wsuncare",
+    "categoryName": "防晒系列",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   },
+   {
+    "parentCode": "1111WOMEN",
+    "categoryCode": "2wtennis",
+    "categoryName": "衬衫 · POLO衫",
+    "categorySequence": 200,
+    "categoryLevel": null,
+    "categoryDesc": null,
+    "imageUrl": null
+   }
+  ]
+ ],
+ "success": true,
+ "total": 2
+}

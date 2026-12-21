@@ -1,0 +1,55 @@
+{
+ "originPrice": 449,
+ "maxVaryPrice": "449",
+ "minSize": "XS",
+ "gDeptValue": "男装",
+ "priceColor": "red",
+ "minPrice": 399,
+ "maxPrice": 399,
+ "maxSize": "4XL",
+ "enabledFlag": "Y",
+ "identity": [
+  "time_doptimal"
+ ],
+ "fullName": "男装/男女同款 哈灵顿茄克/外套夹克 484610",
+ "minVaryPrice": "449",
+ "timeLimitedBegin": 1791993600000,
+ "productCode": "u0000000067702",
+ "timeLimitedEnd": 1792943999000,
+ "stock": "Y",
+ "hasStock": "Y",
+ "evaluationCount": "581",
+ "score": "4.697074",
+ "colorList": [
+  {
+   "styleText": "484610/09黑色",
+   "colorNo": "COL09"
+  },
+  {
+   "styleText": "484610/32深米色",
+   "colorNo": "COL32"
+  },
+  {
+   "styleText": "487318/09黑色",
+   "colorNo": "COL99"
+  },
+  {
+   "styleText": "487318/32深米色",
+   "colorNo": "COL98"
+  },
+  {
+   "styleText": "487318/38深褐色",
+   "colorNo": "COL97"
+  },
+  {
+   "styleText": "487318/69藏青色",
+   "colorNo": "COL96"
+  }
+ ],
+ "name": "哈灵顿茄克/外套夹克",
+ "approval": "LIST",
+ "sex": "男装/男女同款",
+ "code": "484610",
+ "label": "time_doptimal",
+ "inactive": "N"
+}

@@ -1,0 +1,194 @@
+# =============================================================================
+# UNIQLO four-market crawler configuration
+# -----------------------------------------------------------------------------
+# Every value below was observed during site reconnaissance on 2026-05-19
+# (see docs/site_notes.md for the request/response evidence).
+# Category entry points are NOT hard-coded: they are discovered at run time from
+# the public commerce listing API aggregations tree.  The seeds below are only
+# bootstrap fallbacks used when discovery returns nothing.
+# =============================================================================
+
+version: 1
+config_version: "2026.05.19-1"
+
+defaults:
+  # ---- polite HTTP behaviour ------------------------------------------------
+  http:
+    timeout_seconds: 30
+    max_retries: 3
+    backoff_base_seconds: 1.5
+    backoff_max_seconds: 20
+    # Minimum spacing between two requests to the same host (seconds).
+    # 0.25s == 4 requests/second, which stayed well inside the site's tolerance
+    # during reconnaissance while keeping a full-market run practical.
+    min_interval_seconds: 0.25
+    # Parallel workers per market.  Keep low: the sites sit behind Akamai and
+    # react to bursts with HTTP 403.
+    concurrency: 3
+    max_response_bytes: 12000000
+    # Hard wall-clock ceiling per request.  Akamai occasionally tarpits a
+    # connection (trickling bytes), which a socket read timeout never catches.
+    max_request_seconds: 45
+    page_size: 100
+  cache:
+    enabled: true
+    dir: cache
+    ttl_seconds: 86400
+  respect_robots: true
+  # Playwright is an optional last resort only; the default pipeline uses the
+  # public JSON API and never needs a browser.
+  allow_browser_fallback: false
+  # Stop a market after this many consecutive hard failures (403/429/blocks).
+  market_failure_threshold: 5
+  # Quantity at or below which an IN_STOCK variant is reported as low_stock.
+  low_stock_quantity: 5
+  paths:
+    data_dir: data
+    output_dir: output
+    cache_dir: cache
+
+markets:
+  UK:
+    code: UK
+    name: United Kingdom
+    adapter: uniqlo_global
+    site_origin: https://www.uniqlo.com
+    home_url: https://www.uniqlo.com/uk/en/
+    market_path: uk
+    language: en
+    locale: en-GB
+    currency_code: GBP
+    currency_symbol: "£"
+    timezone_note: "Prices are tax-inclusive retail prices in GBP."
+    robots_url: https://www.uniqlo.com/robots.txt
+    api:
+      base: https://www.uniqlo.com/uk/api/commerce/v5/en
+      # Public, non-secret client identifier read from the site's own client
+      # bundle (main-*.js -> "clientID": {"uq.gb.web-spa"}).  No login, cookie
+      # or token is involved.  See docs/site_notes.md section 3.
+      client_id: uq.gb.web-spa
+      client_version: "3.2841.3"
+    templates:
+      product_url: https://www.uniqlo.com/uk/en/products/{product_url_key}/{price_group}
+      variant_url: https://www.uniqlo.com/uk/en/products/{product_url_key}/{price_group}?colorDisplayCode={color_display_code}&sizeDisplayCode={size_display_code}
+    # Bootstrap only; the crawler prefers run-time discovery.
+    category_seeds:
+      - https://www.uniqlo.com/uk/en/home/v2/women
+      - https://www.uniqlo.com/uk/en/home/v2/men
+      - https://www.uniqlo.com/uk/en/home/v2/kids
+      - https://www.uniqlo.com/uk/en/home/v2/baby
+    sitemaps:
+      - https://www.uniqlo.com/uk/sitemap_gb-en.xml
+      - https://www.uniqlo.com/uk/sitemap_gb-en_l3_hreflang.xml
+    sample_products:
+      - https://www.uniqlo.com/uk/en/products/E487518-000/00?colorDisplayCode=09&sizeDisplayCode=003
+      - https://www.uniqlo.com/uk/en/products/E488520-000/00?colorDisplayCode=55&sizeDisplayCode=003
+
+  AU:
+    code: AU
+    name: Australia
+    adapter: uniqlo_global
+    site_origin: https://www.uniqlo.com
+    home_url: https://www.uniqlo.com/au/en/
+    market_path: au
+    language: en
+    locale: en-AU
+    currency_code: AUD
+    currency_symbol: "$"
+    timezone_note: "Prices are tax-inclusive retail prices in AUD."
+    robots_url: https://www.uniqlo.com/robots.txt
+    api:
+      base: https://www.uniqlo.com/au/api/commerce/v5/en
+      client_id: uq.au.web-spa
+      client_version: "3.2841.3"
+    templates:
+      product_url: https://www.uniqlo.com/au/en/products/{product_url_key}/{price_group}
+      variant_url: https://www.uniqlo.com/au/en/products/{product_url_key}/{price_group}?colorDisplayCode={color_display_code}&sizeDisplayCode={size_display_code}
+    category_seeds:
+      - https://www.uniqlo.com/au/en/
+    sitemaps:
+      - https://www.uniqlo.com/au/sitemap_AU_pdp.xml
+      - https://www.uniqlo.com/au/sitemap_AU_PLP.xml
+      - https://www.uniqlo.com/au/sitemap_au-en_l3_hreflang.xml
+    sample_products:
+      - https://www.uniqlo.com/au/en/products/E483281-000/00?colorDisplayCode=12&sizeDisplayCode=004
+      - https://www.uniqlo.com/au/en/products/E483419-000/00?colorDisplayCode=55&sizeDisplayCode=130
+
+  US:
+    code: US
+    name: United States
+    adapter: uniqlo_global
+    site_origin: https://www.uniqlo.com
+    home_url: https://www.uniqlo.com/us/en/
+    market_path: us
+    language: en
+    locale: en-US
+    currency_code: USD
+    currency_symbol: "$"
+    timezone_note: "Prices are pre-tax retail prices in USD."
+    robots_url: https://www.uniqlo.com/robots.txt
+    api:
+      base: https://www.uniqlo.com/us/api/commerce/v5/en
+      client_id: uq.us.web-spa
+      client_version: "3.2841.3"
+    templates:
+      product_url: https://www.uniqlo.com/us/en/products/{product_url_key}/{price_group}
+      variant_url: https://www.uniqlo.com/us/en/products/{product_url_key}/{price_group}?colorDisplayCode={color_display_code}&sizeDisplayCode={size_display_code}
+    category_seeds:
+      - https://www.uniqlo.com/us/en/women
+      - https://www.uniqlo.com/us/en/men
+      - https://www.uniqlo.com/us/en/kids
+      - https://www.uniqlo.com/us/en/baby
+    sitemaps:
+      - https://www.uniqlo.com/us/sitemap_us-en.xml
+      - https://www.uniqlo.com/us/sitemap_us-en_l3_hreflang.xml
+    sample_products:
+      - https://www.uniqlo.com/us/en/products/E486172-000/00?colorDisplayCode=27&sizeDisplayCode=004
+      - https://www.uniqlo.com/us/en/products/E484996-000/00?colorDisplayCode=08&sizeDisplayCode=005
+
+  CN:
+    code: CN
+    name: China Mainland
+    # Dedicated adapter: uniqlo.cn uses product-detail.html?productCode=... and
+    # does not share the global /products/E... URL schema.
+    adapter: uniqlo_cn
+    site_origin: https://www.uniqlo.cn
+    home_url: https://www.uniqlo.cn/
+    market_path: ""
+    language: zh
+    locale: zh-CN
+    currency_code: CNY
+    currency_symbol: "¥"
+    timezone_note: "Prices are CNY retail prices; member/time-limited offers are kept in price_sale."
+    robots_url: https://www.uniqlo.cn/robots.txt
+    # ---------------------------------------------------------------------
+    # POLICY OVERRIDE - READ THIS
+    # www.uniqlo.cn/robots.txt declares "User-Agent: * / Disallow: /" for every
+    # crawler that is not a whitelisted search engine.  Setting the flag below to
+    # false makes the crawler ignore that policy for this market at the
+    # operator's explicit request.  It is logged, reported in crawl_report.json
+    # (policy_overrides) and never bypasses login / CAPTCHA / account boundaries.
+    # Review the site's terms of use before redistributing this data.
+    # ---------------------------------------------------------------------
+    respect_robots: false
+    api:
+      base: https://d.uniqlo.cn/p
+      # Verified public CN endpoints (no login required):
+      classification: https://www.uniqlo.cn/data/shop_classification_PC.json
+      search: https://d.uniqlo.cn/p/hmall-sc-service/search/searchWithCategoryCodeAndConditions/zh_CN
+      spu: https://www.uniqlo.cn/data/products/spu/zh_CN/{cn_product_code}.json
+      prod_info: https://www.uniqlo.cn/data/products/prodInfo/zh_CN/{cn_product_code}.json
+      images: https://www.uniqlo.cn/data/products/zh_CN/{cn_product_code}.json
+      stock: https://d.uniqlo.cn/p/stock/stock/query/zh_CN
+      page_size: 25
+    templates:
+      product_url: https://www.uniqlo.cn/product-detail.html?productCode={cn_product_code}
+      # The CN detail page has no verified colour/size preselection parameters,
+      # so no variant URL is generated (never invent one).
+      variant_url: ""
+    category_seeds:
+      - https://www.uniqlo.cn/
+    sitemaps: []
+    sample_products:
+      - https://www.uniqlo.cn/product-detail.html?productCode=u0000000067702
+      - https://www.uniqlo.cn/product-detail.html?productCode=u0000000075660

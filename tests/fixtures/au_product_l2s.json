@@ -1,0 +1,192 @@
+{
+ "status": "ok",
+ "result": {
+  "l2s": [
+   {
+    "color": {
+     "code": "COL55",
+     "displayCode": "55"
+    },
+    "communicationCode": "483419-55-110-000",
+    "pld": {
+     "code": "PTB000",
+     "displayCode": "000"
+    },
+    "size": {
+     "code": "KAG110",
+     "displayCode": "110"
+    },
+    "l2Id": "09197649",
+    "alterations": {},
+    "sales": true,
+    "salesType": "NORMAL",
+    "searchInStoresAvailable": true,
+    "isReturnable": true,
+    "flags": {
+     "priceFlags": [],
+     "productFlags": [
+      {
+       "id": 1,
+       "code": "extraLargeStoreOnly",
+       "name": "Made with Recycled Materials (See Materials)",
+       "type": "product_flag",
+       "effectiveTime": {
+        "start": 0,
+        "end": 0
+       },
+       "detail": "",
+       "flagColor": "normal"
+      }
+     ]
+    }
+   },
+   {
+    "color": {
+     "code": "COL55",
+     "displayCode": "55"
+    },
+    "communicationCode": "483419-55-120-000",
+    "pld": {
+     "code": "PTB000",
+     "displayCode": "000"
+    },
+    "size": {
+     "code": "KAG120",
+     "displayCode": "120"
+    },
+    "l2Id": "09197650",
+    "alterations": {},
+    "sales": true,
+    "salesType": "NORMAL",
+    "searchInStoresAvailable": true,
+    "isReturnable": true,
+    "flags": {
+     "priceFlags": [],
+     "productFlags": [
+      {
+       "id": 1,
+       "code": "extraLargeStoreOnly",
+       "name": "Made with Recycled Materials (See Materials)",
+       "type": "product_flag",
+       "effectiveTime": {
+        "start": 0,
+        "end": 0
+       },
+       "detail": "",
+       "flagColor": "normal"
+      }
+     ]
+    }
+   },
+   {
+    "color": {
+     "code": "COL55",
+     "displayCode": "55"
+    },
+    "communicationCode": "483419-55-130-000",
+    "pld": {
+     "code": "PTB000",
+     "displayCode": "000"
+    },
+    "size": {
+     "code": "KAG130",
+     "displayCode": "130"
+    },
+    "l2Id": "09197651",
+    "alterations": {},
+    "sales": true,
+    "salesType": "NORMAL",
+    "searchInStoresAvailable": true,
+    "isReturnable": true,
+    "flags": {
+     "priceFlags": [],
+     "productFlags": [
+      {
+       "id": 1,
+       "code": "extraLargeStoreOnly",
+       "name": "Made with Recycled Materials (See Materials)",
+       "type": "product_flag",
+       "effectiveTime": {
+        "start": 0,
+        "end": 0
+       },
+       "detail": "",
+       "flagColor": "normal"
+      }
+     ]
+    }
+   }
+  ],
+  "bookingCenters": [],
+  "stocks": {
+   "09197649": {
+    "statusCode": "IN_STOCK",
+    "quantity": 11,
+    "transitStatus": "NO_TRANSIT",
+    "backInStock": false,
+    "disableSizeChip": false,
+    "transitLocalized": "",
+    "statusLocalized": "In stock",
+    "isDCStock": false
+   },
+   "09197650": {
+    "statusCode": "IN_STOCK",
+    "quantity": 4,
+    "transitStatus": "NO_TRANSIT",
+    "backInStock": false,
+    "disableSizeChip": false,
+    "transitLocalized": "",
+    "statusLocalized": "In stock",
+    "isDCStock": false
+   },
+   "09197651": {
+    "statusCode": "IN_STOCK",
+    "quantity": 11,
+    "transitStatus": "NO_TRANSIT",
+    "backInStock": false,
+    "disableSizeChip": false,
+    "transitLocalized": "",
+    "statusLocalized": "In stock",
+    "isDCStock": false
+   }
+  },
+  "prices": {
+   "09197649": {
+    "base": {
+     "currency": {
+      "code": "AUD",
+      "symbol": "$"
+     },
+     "value": 14.9
+    },
+    "promo": null,
+    "isDualPrice": false,
+    "taxPolicy": "INCLUSIVE"
+   },
+   "09197650": {
+    "base": {
+     "currency": {
+      "code": "AUD",
+      "symbol": "$"
+     },
+     "value": 14.9
+    },
+    "promo": null,
+    "isDualPrice": false,
+    "taxPolicy": "INCLUSIVE"
+   },
+   "09197651": {
+    "base": {
+     "currency": {
+      "code": "AUD",
+      "symbol": "$"
+     },
+     "value": 14.9
+    },
+    "promo": null,
+    "isDualPrice": false,
+    "taxPolicy": "INCLUSIVE"
+   }
+  }
+ }
+}

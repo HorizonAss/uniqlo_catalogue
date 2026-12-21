@@ -1,0 +1,205 @@
+{
+ "status": "ok",
+ "result": {
+  "aggregations": {
+   "tree": {
+    "genders": [
+     {
+      "id": 37267,
+      "name": "WOMEN"
+     }
+    ],
+    "classes": [],
+    "categories": [],
+    "subcategories": []
+   }
+  },
+  "pagination": {
+   "total": 1,
+   "offset": 0,
+   "count": 1
+  },
+  "relaxedQueries": [],
+  "items": [
+   {
+    "colors": [
+     {
+      "code": "COL09",
+      "displayCode": "09",
+      "name": "BLACK",
+      "display": {
+       "showFlag": true,
+       "chipType": 1
+      },
+      "filterCode": "BLACK"
+     },
+     {
+      "code": "COL32",
+      "displayCode": "32",
+      "name": "BEIGE",
+      "display": {
+       "showFlag": true,
+       "chipType": 1
+      },
+      "filterCode": "BEIGE"
+     },
+     {
+      "code": "COL56",
+      "displayCode": "56",
+      "name": "OLIVE",
+      "display": {
+       "showFlag": true,
+       "chipType": 1
+      },
+      "filterCode": "GREEN"
+     }
+    ],
+    "genderName": "Women",
+    "genderCategory": "WOMEN",
+    "sizeGender": "WOMEN",
+    "images": {
+     "main": {
+      "09": {
+       "image": "https://image.uniqlo.com/UQ/ST3/gb/imagesgoods/487518/item/gbgoods_09_487518_3x4.jpg"
+      }
+     }
+    },
+    "l1Id": "37267",
+    "name": "Padded Utility Short Jacket",
+    "prices": {
+     "base": {
+      "currency": {
+       "code": "GBP",
+       "symbol": "£"
+      },
+      "value": 59.9
+     },
+     "promo": null,
+     "isDualPrice": false,
+     "taxPolicy": "INCLUSIVE"
+    },
+    "productId": "E487518-000",
+    "priceGroup": "00",
+    "plds": [
+     {
+      "code": "PTB000",
+      "displayCode": "000",
+      "name": "-",
+      "display": {
+       "showFlag": false,
+       "chipType": 0
+      }
+     }
+    ],
+    "representativeColorDisplayCode": "09",
+    "representative": {
+     "color": {
+      "code": "COL09",
+      "displayCode": "09",
+      "name": "BLACK",
+      "display": {
+       "showFlag": true,
+       "chipType": 1
+      },
+      "filterCode": "BLACK"
+     },
+     "communicationCode": "487518-09-001-000",
+     "l2Id": "09465628",
+     "pld": {
+      "code": "PTB000",
+      "displayCode": "000",
+      "name": "-",
+      "display": {
+       "showFlag": false,
+       "chipType": 0
+      }
+     },
+     "sales": true,
+     "salesType": "NORMAL",
+     "searchInStoresAvailable": true,
+     "size": {
+      "code": "SMA001",
+      "displayCode": "001",
+      "name": "XXS",
+      "display": {
+       "showFlag": true,
+       "chipType": 0
+      }
+     },
+     "flags": {
+      "priceFlags": [],
+      "productFlags": []
+     }
+    },
+    "sizes": [
+     {
+      "code": "SMA001",
+      "displayCode": "001",
+      "name": "XXS",
+      "display": {
+       "showFlag": true,
+       "chipType": 0
+      }
+     },
+     {
+      "code": "SMA002",
+      "displayCode": "002",
+      "name": "XS",
+      "display": {
+       "showFlag": true,
+       "chipType": 0
+      }
+     },
+     {
+      "code": "SMA003",
+      "displayCode": "003",
+      "name": "S",
+      "display": {
+       "showFlag": true,
+       "chipType": 0
+      }
+     },
+     {
+      "code": "SMA004",
+      "displayCode": "004",
+      "name": "M",
+      "display": {
+       "showFlag": true,
+       "chipType": 0
+      }
+     },
+     {
+      "code": "SMA005",
+      "displayCode": "005",
+      "name": "L",
+      "display": {
+       "showFlag": true,
+       "chipType": 0
+      }
+     },
+     {
+      "code": "SMA006",
+      "displayCode": "006",
+      "name": "XL",
+      "display": {
+       "showFlag": true,
+       "chipType": 0
+      }
+     },
+     {
+      "code": "SMA007",
+      "displayCode": "007",
+      "name": "XXL",
+      "display": {
+       "showFlag": true,
+       "chipType": 0
+      }
+     }
+    ],
+    "promotionText": null,
+    "storeStockOnly": false
+   }
+  ],
+  "relaxedQueryItems": []
+ }
+}

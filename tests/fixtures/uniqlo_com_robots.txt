@@ -1,0 +1,81 @@
+User-Agent: *
+
+
+
+#Common Rules for All Countries and Languages
+
+#Common Rules - CMS Admin
+
+Disallow: /*/*/cms/
+
+
+
+#Common Rules - Shopping Cart
+
+Allow: /customize/tairyo/cart
+
+Disallow: /*/*/cart
+
+
+
+#Common Rules - Search
+
+Disallow: /*/*/news/search
+
+Disallow: /*/*/news/sp/search
+
+Disallow: /*/*/search?q=
+
+
+
+#Common Rules - PLP filter parameters
+
+#Common Rules - PLP filter parameters - block follow=no added for multiple filter combinations
+
+Disallow: /*?follow=no
+
+Disallow: /*&follow=no
+
+
+
+#Common Rules - PLP filter parameters - crawl not needed for search
+
+Disallow: /*?categoryIds=
+
+Disallow: /*?flagCodes=
+
+Disallow: /*?inventoryCondition=
+
+Disallow: /*?priceRanges=
+
+Disallow: /*?sizeCodes=
+
+Disallow: /*?storeId=
+
+Disallow: /*&categoryIds=
+
+Disallow: /*&flagCodes=
+
+Disallow: /*&inventoryCondition=
+
+Disallow: /*&priceRanges=
+
+Disallow: /*&sizeCodes=
+
+Disallow: /*&storeId=
+
+
+
+#Common Rules - PLP filter parameters - blocking additional parameters for /feature/ pages 
+
+Disallow: /*/*/feature/*?colorCodes=
+
+Disallow: /*/*/feature/*?tagBottomsSilhouette=
+
+Disallow: /*/*/feature/*?tagCollar=
+
+Disallow: /*/*/feature/*?tagDesign=
+
+Disallow: /*/*/feature/*?tagFabric=
+
+Disallow: /*/*/feature

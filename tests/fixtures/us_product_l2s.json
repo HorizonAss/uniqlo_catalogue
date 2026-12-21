@@ -1,0 +1,132 @@
+{
+ "status": "ok",
+ "result": {
+  "l2s": [
+   {
+    "color": {
+     "code": "COL01",
+     "displayCode": "01"
+    },
+    "communicationCode": "486172-01-002-000",
+    "pld": {
+     "code": "PTB000",
+     "displayCode": "000"
+    },
+    "size": {
+     "code": "SMA002",
+     "displayCode": "002"
+    },
+    "l2Id": "09471244",
+    "alterations": {},
+    "sales": true,
+    "salesType": "NORMAL",
+    "searchInStoresAvailable": true,
+    "isReturnable": true,
+    "flags": {
+     "priceFlags": [],
+     "productFlags": [
+      {
+       "id": 1,
+       "code": "extraLargeStoreOnly",
+       "name": "Made with Recycled Materials (See Materials)",
+       "type": "product_flag",
+       "effectiveTime": {
+        "start": 0,
+        "end": 0
+       },
+       "detail": "",
+       "flagColor": "normal"
+      }
+     ]
+    }
+   },
+   {
+    "color": {
+     "code": "COL01",
+     "displayCode": "01"
+    },
+    "communicationCode": "486172-01-003-000",
+    "pld": {
+     "code": "PTB000",
+     "displayCode": "000"
+    },
+    "size": {
+     "code": "SMA003",
+     "displayCode": "003"
+    },
+    "l2Id": "09471245",
+    "alterations": {},
+    "sales": true,
+    "salesType": "NORMAL",
+    "searchInStoresAvailable": true,
+    "isReturnable": true,
+    "flags": {
+     "priceFlags": [],
+     "productFlags": [
+      {
+       "id": 1,
+       "code": "extraLargeStoreOnly",
+       "name": "Made with Recycled Materials (See Materials)",
+       "type": "product_flag",
+       "effectiveTime": {
+        "start": 0,
+        "end": 0
+       },
+       "detail": "",
+       "flagColor": "normal"
+      }
+     ]
+    }
+   }
+  ],
+  "bookingCenters": [],
+  "stocks": {
+   "09471244": {
+    "statusCode": "IN_STOCK",
+    "quantity": 11,
+    "transitStatus": "NO_TRANSIT",
+    "backInStock": false,
+    "disableSizeChip": false,
+    "transitLocalized": "",
+    "statusLocalized": "In stock",
+    "isDCStock": false
+   },
+   "09471245": {
+    "statusCode": "IN_STOCK",
+    "quantity": 11,
+    "transitStatus": "NO_TRANSIT",
+    "backInStock": false,
+    "disableSizeChip": false,
+    "transitLocalized": "",
+    "statusLocalized": "In stock",
+    "isDCStock": false
+   }
+  },
+  "prices": {
+   "09471244": {
+    "base": {
+     "currency": {
+      "code": "USD",
+      "symbol": "$"
+     },
+     "value": 89.9
+    },
+    "promo": null,
+    "isDualPrice": false,
+    "taxPolicy": "EXCLUSIVE"
+   },
+   "09471245": {
+    "base": {
+     "currency": {
+      "code": "USD",
+      "symbol": "$"
+     },
+     "value": 89.9
+    },
+    "promo": null,
+    "isDualPrice": false,
+    "taxPolicy": "EXCLUSIVE"
+   }
+  }
+ }
+}

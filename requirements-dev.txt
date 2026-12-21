@@ -1,0 +1,9 @@
+# Extra dependencies for development / verification only.
+#   pip install -r requirements-dev.txt
+-r requirements.txt
+pytest>=8.0              # unit tests (tests/)
+
+# Optional: only needed by tools/verify_portable.py (opens the portable bundle in
+# a headless Chromium over file://). The crawler itself never uses a browser.
+#   pip install playwright && python -m playwright install chromium
+# playwright>=1.40
