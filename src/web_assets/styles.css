@@ -1362,7 +1362,7 @@ body:not(.sidebar-open) .sidebar-toggle { display: inline-flex; }
 }
 .pricebar__label { letter-spacing: 0.02em; }
 .pricebar input {
-  width: 86px;
+  width: 100px;
   height: 32px;
   padding: 0 8px;
   border: 1px solid var(--rule);

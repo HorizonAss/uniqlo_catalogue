@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T045813Z-1.0.0",
+  "generated_at": "2026-12-21T05:01:44Z",
+  "published_at": "2026-12-21T05:03:17Z",
+  "program_version": "1.0.0",
+  "config_version": "2026.05.19-1",
+  "total_records": 143465,
+  "markets": [
+    {
+      "code": "UK",
+      "name": "United Kingdom",
+      "currency_code": "GBP",
+      "variant_count": 33096
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "currency_code": "AUD",
+      "variant_count": 21379
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "currency_code": "USD",
+      "variant_count": 27131
+    },
+    {
+      "code": "CN",
+      "name": "China Mainland",
+      "currency_code": "CNY",
+      "variant_count": 61859
+    }
+  ],
+  "totals": {
+    "variants": 143465,
+    "products": 7624,
+    "price_coverage": 0.9996
+  },
+  "by_region": {
+    "AU": 21379,
+    "CN": 61859,
+    "UK": 33096,
+    "US": 27131
+  },
+  "by_stock_status": {
+    "in_stock": 61065,
+    "out_of_stock": 29589,
+    "low_stock": 11866,
+    "not_listed": 28975,
+    "unknown": 11914,
+    "preorder": 56
+  },
+  "web": {
+    "file_count": 3845,
+    "bytes": 590599147,
+    "index_html_sha256": "de391591aa96a11858e8cf7bbb5f6289fbaa11584c93435267457e9fd48e7116"
+  },
+  "manifest_sha256": "91b5fbd54fcaf72fc13c94b3b73b929be6a53fb49fee2de7e0146e08e9c8d45c",
+  "workbook": {
+    "workbook": "downloads/uniqlo_current_all_markets.xlsx",
+    "bytes": 43998484,
+    "sha256": "189a4f59e6b64ce8a9e801c18db12bf7b974e0043520359731da1e2b921aaee8"
+  },
+  "search_index": [
+    {
+      "region_code": "AU",
+      "record_count": 21379,
+      "bytes": 17049247,
+      "sha256": "24a315e2354f114a6fd402a803c9e8c3433e36cbbbdc8a133125aa589b3ea222"
+    },
+    {
+      "region_code": "CN",
+      "record_count": 61859,
+      "bytes": 48401208,
+      "sha256": "abd3890b79acb5dce74691cbb471d76ed999b916eb2650adbd1f03a408b7ba50"
+    },
+    {
+      "region_code": "UK",
+      "record_count": 33096,
+      "bytes": 27180453,
+      "sha256": "c8c40252161bed37c2192c18fbf5aac6c0e28c5470e4286d61e7b24db6d434a9"
+    },
+    {
+      "region_code": "US",
+      "record_count": 27131,
+      "bytes": 21923449,
+      "sha256": "ddfac62f1231d551649899636320b1b5682c9b4dc6d4f4e4e0ee7ae4153d7811"
+    }
+  ],
+  "pages": {
+    "branch": "gh-pages",
+    "commit": "f6f651e5f718263121510e5c21d4a07b76495c63"
+  },
+  "notes": "README 改版：面向普通用户的介绍 + 截图；原开发文档移到 docs/DEVELOPER_GUIDE.md；价格输入框加宽以完整显示「请先选择地区」",
+  "record_sources": [
+    "data/manifest.json",
+    "data/summary.json"
+  ],
+  "changes": {
+    "page": [
+      "src/web_assets/styles.css"
+    ],
+    "tools": [],
+    "tests": [],
+    "docs": [
+      "README.md",
+      "docs/DEVELOPER_GUIDE.md",
+      "docs/screenshot-mobile.png",
+      "docs/screenshot.png"
+    ],
+    "record": [],
+    "other": []
+  }
+}
