@@ -1,0 +1,117 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-25T16:06:51Z",
+ "totals": {
+  "variants": 147039,
+  "products": 7812,
+  "price_coverage": 0.9996
+ },
+ "by_region": {
+  "AU": 22020,
+  "CN": 62980,
+  "UK": 34357,
+  "US": 27682
+ },
+ "by_department": {
+  "Women": 59464,
+  "Men": 52905,
+  "Unisex": 20725,
+  "Kids": 10419,
+  "Baby": 3526
+ },
+ "by_stock_status": {
+  "in_stock": 61884,
+  "out_of_stock": 31009,
+  "low_stock": 11303,
+  "not_listed": 30639,
+  "unknown": 12148,
+  "preorder": 56
+ },
+ "by_parse_status": {
+  "ok": 146987,
+  "partial": 52
+ },
+ "markets": [
+  {
+   "code": "UK",
+   "name": "United Kingdom",
+   "currency_code": "GBP",
+   "site_origin": "https://www.uniqlo.com",
+   "status": "ok",
+   "variants": 34357,
+   "products_discovered": 1466,
+   "products_ok": 1466,
+   "products_failed": 0,
+   "price_coverage": 1.0,
+   "stock_coverage": 1.0,
+   "robots_note": "robots.txt permits the catalogue API and product paths",
+   "notes": [
+    "catalogue root reports 1546 listed products",
+    "catalogue root reports 1546 listed products"
+   ]
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "currency_code": "AUD",
+   "site_origin": "https://www.uniqlo.com",
+   "status": "ok",
+   "variants": 22020,
+   "products_discovered": 1295,
+   "products_ok": 1295,
+   "products_failed": 0,
+   "price_coverage": 1.0,
+   "stock_coverage": 1.0,
+   "robots_note": "robots.txt permits the catalogue API and product paths",
+   "notes": [
+    "catalogue root reports 1350 listed products",
+    "catalogue root reports 1350 listed products"
+   ]
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "currency_code": "USD",
+   "site_origin": "https://www.uniqlo.com",
+   "status": "ok",
+   "variants": 27682,
+   "products_discovered": 1360,
+   "products_ok": 1360,
+   "products_failed": 0,
+   "price_coverage": 1.0,
+   "stock_coverage": 1.0,
+   "robots_note": "robots.txt permits the catalogue API and product paths",
+   "notes": [
+    "catalogue root reports 1441 listed products",
+    "catalogue root reports 1441 listed products"
+   ]
+  },
+  {
+   "code": "CN",
+   "name": "China Mainland",
+   "currency_code": "CNY",
+   "site_origin": "https://www.uniqlo.cn",
+   "status": "ok",
+   "variants": 62980,
+   "products_discovered": 1952,
+   "products_ok": 1952,
+   "products_failed": 0,
+   "price_coverage": 0.9992,
+   "stock_coverage": 0.8071,
+   "robots_note": "OVERRIDE: robots.txt fetched=True status=200; www.uniqlo.cn declares 'User-Agent: * / Disallow: /' for generic crawlers and collection was forced ON by the operator via config/markets.yaml (respect_robots: false). The data was obtained against the site's stated crawling policy; review the site's terms before redistributing. No login, CAPTCHA or account boundary was bypassed.",
+   "notes": [
+    "CN taxonomy: 4 departments, 79 categories from data/shop_classification_PC.json",
+    "CN department counts resolved from 4 department-level catalogue queries (not summed from level-2 categories)",
+    "CN taxonomy: 4 departments, 79 categories from data/shop_classification_PC.json",
+    "CN department counts resolved from 4 department-level catalogue queries (not summed from level-2 categories)"
+   ]
+  }
+ ],
+ "completeness_warnings": [],
+ "definitions": {
+  "is_listed": "product appears in the current public catalogue listing",
+  "stock_status": "variant level availability reported by the official data source",
+  "variant_key": "project-internal key (not an official SKU)",
+  "price_scope": "prices stay in the local currency; currencies are never mixed"
+ }
+}
