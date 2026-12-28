@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "run_id": "20261228T160049Z-1.0.0",
+  "generated_at": "2026-12-28T16:37:15Z",
+  "published_at": "2026-12-28T16:39:43Z",
+  "program_version": "1.0.0",
+  "config_version": "2026.05.19-1",
+  "total_records": 149476,
+  "markets": [
+    {
+      "code": "UK",
+      "name": "United Kingdom",
+      "currency_code": "GBP",
+      "variant_count": 34744
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "currency_code": "AUD",
+      "variant_count": 22060
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "currency_code": "USD",
+      "variant_count": 27739
+    },
+    {
+      "code": "CN",
+      "name": "China Mainland",
+      "currency_code": "CNY",
+      "variant_count": 64933
+    }
+  ],
+  "totals": {
+    "variants": 149476,
+    "products": 7953,
+    "price_coverage": 0.9997
+  },
+  "by_region": {
+    "AU": 22060,
+    "CN": 64933,
+    "UK": 34744,
+    "US": 27739
+  },
+  "by_stock_status": {
+    "in_stock": 60567,
+    "out_of_stock": 30153,
+    "low_stock": 10940,
+    "not_listed": 32472,
+    "unknown": 15344
+  },
+  "web": {
+    "file_count": 4174,
+    "bytes": 619666661,
+    "index_html_sha256": "95138fefbff22b9a20944b401bc159ee8c5f23ee91eb99f2e931794d0639e0b6"
+  },
+  "manifest_sha256": "4ad06e4c26e4e22f9f1ff0cb960cf68a4758fcf01c1527eee7abf32fbc874fc6",
+  "workbook": {
+    "workbook": "downloads/uniqlo_current_all_markets.xlsx",
+    "bytes": 48234090,
+    "sha256": "90e6d9ba01a1d485fb77c71af4faa052b37c34d403378635436753c5abdc9bbc"
+  },
+  "search_index": [
+    {
+      "region_code": "AU",
+      "record_count": 22060,
+      "bytes": 17591985,
+      "sha256": "5ad9f963457ba23e35e46f99679cf9e98b7d0b46f3e554b34a7b2d9c81891fed"
+    },
+    {
+      "region_code": "CN",
+      "record_count": 64933,
+      "bytes": 50805863,
+      "sha256": "86326034060e99f5bc18c969c32c8ad9e871387de052f53cc9a657ca5f6a9edf"
+    },
+    {
+      "region_code": "UK",
+      "record_count": 34744,
+      "bytes": 28555689,
+      "sha256": "3e9fb26e7cea6a305745a759b4a6214e8ff955a42593f58d7f35e51b057081d5"
+    },
+    {
+      "region_code": "US",
+      "record_count": 27739,
+      "bytes": 22444814,
+      "sha256": "fc8f3753798bae58e4321bb37240a351b3cb5522d9c6c9217f147aad52c06bd9"
+    }
+  ],
+  "pages": {
+    "branch": "gh-pages",
+    "commit": "f0273a889c7ef246a8383f22eb4f12e456af83f3"
+  },
+  "notes": "",
+  "record_sources": [
+    "data/manifest.json",
+    "data/summary.json"
+  ],
+  "changes": {
+    "page": [],
+    "tools": [],
+    "tests": [],
+    "docs": [],
+    "record": [],
+    "other": []
+  }
+}
