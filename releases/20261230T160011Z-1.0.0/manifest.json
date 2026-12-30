@@ -1,0 +1,838 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-30T16:38:28Z",
+ "run_id": "20261230T160011Z-1.0.0",
+ "program_version": "1.0.0",
+ "config_version": "2026.05.19-1",
+ "data_base_url": "./data/",
+ "asset_base_url": "./assets/",
+ "path_bases": {
+  "data": "./data/",
+  "downloads": "./",
+  "note": "partition/search_index paths are relative to data_base_url; downloads paths are relative to the page"
+ },
+ "downloads": {
+  "workbook": "downloads/uniqlo_current_all_markets.xlsx",
+  "bytes": 49456231,
+  "sha256": "d5b79e6ebb4afe57bb4368eeb2e8096d99d91fa063a2ec85838a4ef6ce75707c"
+ },
+ "markets": [
+  {
+   "code": "UK",
+   "name": "United Kingdom",
+   "currency_code": "GBP",
+   "site_origin": "https://www.uniqlo.com",
+   "status": "ok",
+   "variant_count": 34948,
+   "search_index_path": "search-index/UK.json"
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "currency_code": "AUD",
+   "site_origin": "https://www.uniqlo.com",
+   "status": "partial",
+   "variant_count": 22292,
+   "search_index_path": "search-index/AU.json"
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "currency_code": "USD",
+   "site_origin": "https://www.uniqlo.com",
+   "status": "ok",
+   "variant_count": 27881,
+   "search_index_path": "search-index/US.json"
+  },
+  {
+   "code": "CN",
+   "name": "China Mainland",
+   "currency_code": "CNY",
+   "site_origin": "https://www.uniqlo.cn",
+   "status": "ok",
+   "variant_count": 65249,
+   "search_index_path": "search-index/CN.json"
+  }
+ ],
+ "total_records": 150370,
+ "partition_record_sum": 150370,
+ "search_index": [
+  {
+   "path": "search-index/AU.json",
+   "parts": [
+    "search-index/AU.json"
+   ],
+   "region_code": "AU",
+   "record_count": 22292,
+   "bytes": 17775296,
+   "sha256": "fc92d14a1233140b715e5f96dc2dca2d6d83046a7cc69966a1b4fd2794ae8ddb"
+  },
+  {
+   "path": "search-index/CN.json",
+   "parts": [
+    "search-index/CN.json",
+    "search-index/CN-2.json",
+    "search-index/CN-3.json"
+   ],
+   "region_code": "CN",
+   "record_count": 65249,
+   "bytes": 51086941,
+   "sha256": "766c0a2548c65fb35f8577746970ba68ce4e619424bc99fc6157e79d28e3fb22"
+  },
+  {
+   "path": "search-index/UK.json",
+   "parts": [
+    "search-index/UK.json",
+    "search-index/UK-2.json"
+   ],
+   "region_code": "UK",
+   "record_count": 34948,
+   "bytes": 28725996,
+   "sha256": "da27d90527ea686de2e1bd745d390086583c9b866e9d049899c932a938078939"
+  },
+  {
+   "path": "search-index/US.json",
+   "parts": [
+    "search-index/US.json",
+    "search-index/US-2.json"
+   ],
+   "region_code": "US",
+   "record_count": 27881,
+   "bytes": 22565219,
+   "sha256": "5ef7f69f1e71e720c7909ef6d75591772ec7de726c74448997fe70a61bd4efe0"
+  }
+ ],
+ "partitions": [
+  {
+   "path": "records/AU/baby.json",
+   "region_code": "AU",
+   "department": "Baby",
+   "record_count": 732,
+   "bytes": 1829570,
+   "sha256": "412e81600789f84f0fed43550de93dccf95b8eee1fed71cac140438b962e5367"
+  },
+  {
+   "path": "records/AU/kids-1.json",
+   "region_code": "AU",
+   "department": "Kids",
+   "record_count": 2071,
+   "bytes": 5022739,
+   "sha256": "6490b438f3b1cc0eccc0ea7b20482098e77b4953e127081f562988db5cb767d5"
+  },
+  {
+   "path": "records/AU/kids-2.json",
+   "region_code": "AU",
+   "department": "Kids",
+   "record_count": 36,
+   "bytes": 88031,
+   "sha256": "a4c34727754b6e7afb2da37ca201356214467cb6a8b02ade02c77d8d000cdbd6"
+  },
+  {
+   "path": "records/AU/men-1.json",
+   "region_code": "AU",
+   "department": "Men",
+   "record_count": 2087,
+   "bytes": 5021246,
+   "sha256": "eb63224bd14e2057c481fe210560d49a60334d82f2061e8699820b5be0409f6e"
+  },
+  {
+   "path": "records/AU/men-2.json",
+   "region_code": "AU",
+   "department": "Men",
+   "record_count": 1898,
+   "bytes": 4567653,
+   "sha256": "ffdc6ccfa547a395fa5c539062a39ab8b1c76a7226d7b50182306376fe70c4f9"
+  },
+  {
+   "path": "records/AU/unisex-1.json",
+   "region_code": "AU",
+   "department": "Unisex",
+   "record_count": 2087,
+   "bytes": 5021616,
+   "sha256": "5fbf9a54071015d62baddfb302d65bb1d96bcc51e8f6476e194007dfe4bafd57"
+  },
+  {
+   "path": "records/AU/unisex-2.json",
+   "region_code": "AU",
+   "department": "Unisex",
+   "record_count": 2079,
+   "bytes": 5020555,
+   "sha256": "4c86ae84a4b40699b5627972c65d28560e7de19274aa3cda364f33bc70e4699e"
+  },
+  {
+   "path": "records/AU/unisex-3.json",
+   "region_code": "AU",
+   "department": "Unisex",
+   "record_count": 2039,
+   "bytes": 5026149,
+   "sha256": "448a908152bbe3f7eb0e17fe23dabdff351cf4d4b896ca8fe8468be11c097594"
+  },
+  {
+   "path": "records/AU/unisex-4.json",
+   "region_code": "AU",
+   "department": "Unisex",
+   "record_count": 47,
+   "bytes": 111650,
+   "sha256": "7ab9c2115c55552e3a5b8b75b5f5f630305528d69a907f56eed3d9ae40ec8f4b"
+  },
+  {
+   "path": "records/AU/women-1.json",
+   "region_code": "AU",
+   "department": "Women",
+   "record_count": 2086,
+   "bytes": 5021313,
+   "sha256": "b112050daacb81ea37a344eff50de25c927e1a9303ab5235dd9bc1cd1a5df758"
+  },
+  {
+   "path": "records/AU/women-2.json",
+   "region_code": "AU",
+   "department": "Women",
+   "record_count": 2098,
+   "bytes": 5018860,
+   "sha256": "9fc5b6edeb76acafdc846fb68f48260431fda5844550fbeac1600d4830802f0b"
+  },
+  {
+   "path": "records/AU/women-3.json",
+   "region_code": "AU",
+   "department": "Women",
+   "record_count": 2101,
+   "bytes": 5018171,
+   "sha256": "f02b82f6e7ddfd206149100b59257d1aa5ed04874f8ba79ff2a64cae4a0643c5"
+  },
+  {
+   "path": "records/AU/women-4.json",
+   "region_code": "AU",
+   "department": "Women",
+   "record_count": 2064,
+   "bytes": 5022401,
+   "sha256": "467de8b2ac4aa427bbb52bcba4dbbb6482ebfe0e4a005b4fec841a8f90fd2516"
+  },
+  {
+   "path": "records/AU/women-5.json",
+   "region_code": "AU",
+   "department": "Women",
+   "record_count": 867,
+   "bytes": 2092702,
+   "sha256": "43d383d811a73c70057cc76b4cda7d0b1238570c24cb6d05979215eef2fbb657"
+  },
+  {
+   "path": "records/CN/baby.json",
+   "region_code": "CN",
+   "department": "Baby",
+   "record_count": 1472,
+   "bytes": 4436117,
+   "sha256": "20c700aaaadfeb69b2ec1ecb6069b0d2522f490c8bd008a4fec27ab5a80466d1"
+  },
+  {
+   "path": "records/CN/kids-1.json",
+   "region_code": "CN",
+   "department": "Kids",
+   "record_count": 1878,
+   "bytes": 5985958,
+   "sha256": "9bebf215fccc99c3ab60038c17b05095e77978864eb62bc5b0e0ba03e318ccc7"
+  },
+  {
+   "path": "records/CN/kids-2.json",
+   "region_code": "CN",
+   "department": "Kids",
+   "record_count": 1957,
+   "bytes": 5717776,
+   "sha256": "159bc28d96a67003d17f5978ddb8e669f56f988e0b284d581e9ecfc3da1f33d1"
+  },
+  {
+   "path": "records/CN/kids-3.json",
+   "region_code": "CN",
+   "department": "Kids",
+   "record_count": 443,
+   "bytes": 1376268,
+   "sha256": "bed8bf9d2550b84313dd12487b7771e8915d4df7a80eab8fafd82af3bae1f638"
+  },
+  {
+   "path": "records/CN/men-1.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1818,
+   "bytes": 6156130,
+   "sha256": "0fe6f161a933a1c8e60ce300ec75e64fcced29ade9d016b2a821084623894ecd"
+  },
+  {
+   "path": "records/CN/men-2.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1849,
+   "bytes": 5988875,
+   "sha256": "ee17e371272f5bee8d2273f5b21142a1c6d882429044ed254415abdcef16bd83"
+  },
+  {
+   "path": "records/CN/men-3.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1740,
+   "bytes": 6380588,
+   "sha256": "8e3c5874aa4a7faf7fd7facf9e2f21ac9831352db04370cb539132827d11a3b5"
+  },
+  {
+   "path": "records/CN/men-4.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1742,
+   "bytes": 6502035,
+   "sha256": "bbfc9865adfa824db2a2f1cdc849388a2a1835508b0cd3beb22ee41455e7262a"
+  },
+  {
+   "path": "records/CN/men-5.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1908,
+   "bytes": 5981158,
+   "sha256": "78de629f27d8359104dfb9ce3526063a159e4b1638e135911018528201ac9c13"
+  },
+  {
+   "path": "records/CN/men-6.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1794,
+   "bytes": 5993640,
+   "sha256": "27416cdd3fba8a930121a0ab72294824e04adb252a8f70dc9b7f0671b17c4b46"
+  },
+  {
+   "path": "records/CN/men-7.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1865,
+   "bytes": 5824603,
+   "sha256": "229f87fdd1ffdf52bdce3079161dbdf3c7f38b8537696345c245cee28696c8aa"
+  },
+  {
+   "path": "records/CN/men-8.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1769,
+   "bytes": 6103986,
+   "sha256": "a6d1de8e51cff4af3e9f419e3f006584d846da53463da40cb52a6cac3f6eab0a"
+  },
+  {
+   "path": "records/CN/men-9.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1856,
+   "bytes": 6018542,
+   "sha256": "3eee887f76e33e6731314e9ad6d186967f01601960f1d7a4d0cf3c67ac7f0a29"
+  },
+  {
+   "path": "records/CN/men-10.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1927,
+   "bytes": 5862107,
+   "sha256": "92b94528d67e543e504c71bc9e18a28baf4f8a77bdf2ce293bda24c512e1a189"
+  },
+  {
+   "path": "records/CN/men-11.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1857,
+   "bytes": 6061792,
+   "sha256": "374e59656eca10f766318a92468b4dd5b8b2c2d601d0ebc8e1909d12ddbec26c"
+  },
+  {
+   "path": "records/CN/men-12.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1890,
+   "bytes": 5931928,
+   "sha256": "5462469bc7f3f67dad623124c23ec9e287eef420515c39ad97d6863880f595ce"
+  },
+  {
+   "path": "records/CN/men-13.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1810,
+   "bytes": 6161164,
+   "sha256": "3b96c3e86e3f4947d81c3f2d7bd28a48375f3fc341614022b8d895369125cd21"
+  },
+  {
+   "path": "records/CN/men-14.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1825,
+   "bytes": 6118667,
+   "sha256": "52a76a92cd930fa7e92e38bed8d0a597465595dbb0f0ec39c364027056b3d9a0"
+  },
+  {
+   "path": "records/CN/men-15.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1891,
+   "bytes": 5863480,
+   "sha256": "5236df1dcb64e659f3a6356f27230f36f840a088d6172d035975855afb0d685a"
+  },
+  {
+   "path": "records/CN/men-16.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1915,
+   "bytes": 5923183,
+   "sha256": "b7592d1f084d3110034d10694828a5d1f1471f21150b7801751c77a7e922253d"
+  },
+  {
+   "path": "records/CN/men-17.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1679,
+   "bytes": 6590950,
+   "sha256": "6e0c3f692e747334ff457500aa81b12e99064ae18ac3aa64eaaf5d053e7fb9dc"
+  },
+  {
+   "path": "records/CN/men-18.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 1821,
+   "bytes": 5873112,
+   "sha256": "e39d2f8a22483e015d755a3a9096971a5f4c88f11e4a2830f5ca83ec8b63ca78"
+  },
+  {
+   "path": "records/CN/men-19.json",
+   "region_code": "CN",
+   "department": "Men",
+   "record_count": 935,
+   "bytes": 3565967,
+   "sha256": "12d83b85e6bf83d48f7b41f000c755956c11023ca5c02298d65b8bb8e061c94a"
+  },
+  {
+   "path": "records/CN/women-1.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1864,
+   "bytes": 5754483,
+   "sha256": "eafddbc4ce5a4e5ac670f9cc3dc528317ec6d138cd5675c299556ecfea064831"
+  },
+  {
+   "path": "records/CN/women-2.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1852,
+   "bytes": 6133345,
+   "sha256": "07fc313bfd52e6713f1d50bc177dc40bc3df6f58541bdb32e722417dfdb92009"
+  },
+  {
+   "path": "records/CN/women-3.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1791,
+   "bytes": 6237586,
+   "sha256": "20e04305af5f3f56bbd79b5a9dbbb3b0b991c09f9742250b6bdfeb4aa8d357d7"
+  },
+  {
+   "path": "records/CN/women-4.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1925,
+   "bytes": 5929543,
+   "sha256": "38096471057ad26bbcb3acb653a7a5301f1abadc9102942f7ca721f18c4e5b41"
+  },
+  {
+   "path": "records/CN/women-5.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1912,
+   "bytes": 5858705,
+   "sha256": "828d19b5864b9788f5241d6856014642594b021bae196991e27553a5ea3849dd"
+  },
+  {
+   "path": "records/CN/women-6.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1801,
+   "bytes": 6011677,
+   "sha256": "ee6b39854018a98040c480e01d1d82a4360d92c9edf49abd65861759837e9847"
+  },
+  {
+   "path": "records/CN/women-7.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1902,
+   "bytes": 5846710,
+   "sha256": "be100eafec509cc5a82551eb4e277fec4c4be340589407325f06d10c6ff1b77a"
+  },
+  {
+   "path": "records/CN/women-8.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1934,
+   "bytes": 5767154,
+   "sha256": "92b9cd55ccc0730e2da4abd2acc7ed8e34a66d1e509f992e4be3da3fec08564d"
+  },
+  {
+   "path": "records/CN/women-9.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1975,
+   "bytes": 5627184,
+   "sha256": "2bd25384c8334314550a942697d0c6ece094f07c19dd0184b81ed185ed3704a0"
+  },
+  {
+   "path": "records/CN/women-10.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1920,
+   "bytes": 5737344,
+   "sha256": "ce3fd5adc6f385da9d22f579175ddd7971e055279d2627c55af1f38cde7f6acb"
+  },
+  {
+   "path": "records/CN/women-11.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1880,
+   "bytes": 5850583,
+   "sha256": "47ab4f73ef50ca734f18499d9e5589753236d5796f17e2adbd5f2a0a2c371222"
+  },
+  {
+   "path": "records/CN/women-12.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1902,
+   "bytes": 5801810,
+   "sha256": "c12cf01e2888a0d10957ae8fc9911209a9c153e207a2cd39f880c773ec047808"
+  },
+  {
+   "path": "records/CN/women-13.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1877,
+   "bytes": 5921537,
+   "sha256": "7eee3c238d6adaedc99fae26c24c0170c9e2464887201d6e360590257b12bb88"
+  },
+  {
+   "path": "records/CN/women-14.json",
+   "region_code": "CN",
+   "department": "Women",
+   "record_count": 1073,
+   "bytes": 3076962,
+   "sha256": "8dc9dd58da431067863fc9eccb75a9cce1f580e6eb2c7d34c6420381fb1729f2"
+  },
+  {
+   "path": "records/UK/baby.json",
+   "region_code": "UK",
+   "department": "Baby",
+   "record_count": 782,
+   "bytes": 1951322,
+   "sha256": "7c1aa0f15d4acfd19f611e1d3841ba1eaa622e70b701f4d986076b28371c4f8f"
+  },
+  {
+   "path": "records/UK/kids-1.json",
+   "region_code": "UK",
+   "department": "Kids",
+   "record_count": 2040,
+   "bytes": 5026159,
+   "sha256": "7bff8d4290f13493b80f7204cfa11c3c0d74ffd7d3c405f8d8a67e4e0389f89c"
+  },
+  {
+   "path": "records/UK/kids-2.json",
+   "region_code": "UK",
+   "department": "Kids",
+   "record_count": 268,
+   "bytes": 656279,
+   "sha256": "8339536bce4ec0b7b85d89c77eac208c2ff2457a3c957055946f49e95a142e8e"
+  },
+  {
+   "path": "records/UK/men-1.json",
+   "region_code": "UK",
+   "department": "Men",
+   "record_count": 2041,
+   "bytes": 5024297,
+   "sha256": "e2918484d70b09cd5cf1741e07e254680b9226c3692cfe59c57defec68852c36"
+  },
+  {
+   "path": "records/UK/men-2.json",
+   "region_code": "UK",
+   "department": "Men",
+   "record_count": 2022,
+   "bytes": 5027330,
+   "sha256": "d4ee50b80bc7ce2b773df4146171f21fd69fb671fc68738e3640609c03ce0640"
+  },
+  {
+   "path": "records/UK/men-3.json",
+   "region_code": "UK",
+   "department": "Men",
+   "record_count": 2045,
+   "bytes": 5025856,
+   "sha256": "35b2e0c841e2e6b77d71cd4fed839182a1a4c7a4bcf48b8b97be86f6e1873d60"
+  },
+  {
+   "path": "records/UK/men-4.json",
+   "region_code": "UK",
+   "department": "Men",
+   "record_count": 2024,
+   "bytes": 5026386,
+   "sha256": "149eb376dae723ba14d5500b4e586b30b801881a79fce81a285e4785d4490f2c"
+  },
+  {
+   "path": "records/UK/men-5.json",
+   "region_code": "UK",
+   "department": "Men",
+   "record_count": 1483,
+   "bytes": 3641537,
+   "sha256": "c6e47907367feff077fd6913d752ef08ebc22f2096a084794cfd971f3f3ec5bf"
+  },
+  {
+   "path": "records/UK/unisex-1.json",
+   "region_code": "UK",
+   "department": "Unisex",
+   "record_count": 1987,
+   "bytes": 5031185,
+   "sha256": "34b3861cffe39691e92d7960508ce3dcc48357cf1374b929f21c7df1eecf5edd"
+  },
+  {
+   "path": "records/UK/unisex-2.json",
+   "region_code": "UK",
+   "department": "Unisex",
+   "record_count": 1995,
+   "bytes": 5030464,
+   "sha256": "72756a262a19082bff3d04445b4524655b75bb1a8b86d0883f495e0053efcd70"
+  },
+  {
+   "path": "records/UK/unisex-3.json",
+   "region_code": "UK",
+   "department": "Unisex",
+   "record_count": 2011,
+   "bytes": 5029562,
+   "sha256": "ea5369235c8ced27e6f9c1c711f188f11289d9f699ea190d7ddb24a0ee6603ce"
+  },
+  {
+   "path": "records/UK/unisex-4.json",
+   "region_code": "UK",
+   "department": "Unisex",
+   "record_count": 1239,
+   "bytes": 3186003,
+   "sha256": "2694ac4ae9ecd204e5caa0e7171d99ec5125564bc63a827177bba8b32f7dc32c"
+  },
+  {
+   "path": "records/UK/women-1.json",
+   "region_code": "UK",
+   "department": "Women",
+   "record_count": 2045,
+   "bytes": 5025803,
+   "sha256": "e9820487b5468c24f5afbf2b5816238269928f9c912fd663cc06c97c62c561f2"
+  },
+  {
+   "path": "records/UK/women-2.json",
+   "region_code": "UK",
+   "department": "Women",
+   "record_count": 2003,
+   "bytes": 5028955,
+   "sha256": "54d1505b13cb3f08673d1b11589ca882b60c93ebb2f4c4d661b60c58c033d1b7"
+  },
+  {
+   "path": "records/UK/women-3.json",
+   "region_code": "UK",
+   "department": "Women",
+   "record_count": 2005,
+   "bytes": 5030047,
+   "sha256": "6f8b5a043c3328a05b61d6292a10b7e746bde478205f11dd0be26818411dad48"
+  },
+  {
+   "path": "records/UK/women-4.json",
+   "region_code": "UK",
+   "department": "Women",
+   "record_count": 2014,
+   "bytes": 5027935,
+   "sha256": "0f92439e83f09da844d4acf95b60538a150ab7f7727676e85c932670d6419c2c"
+  },
+  {
+   "path": "records/UK/women-5.json",
+   "region_code": "UK",
+   "department": "Women",
+   "record_count": 2028,
+   "bytes": 5025882,
+   "sha256": "2b44320edabe053ece86acda5a0d54b7c2f9fec49be15e21a0dde41a1a571194"
+  },
+  {
+   "path": "records/UK/women-6.json",
+   "region_code": "UK",
+   "department": "Women",
+   "record_count": 2020,
+   "bytes": 5028078,
+   "sha256": "659a5fa1edb8103f044321c412a7bd36b863f94f821c8a75ec904c363782d715"
+  },
+  {
+   "path": "records/UK/women-7.json",
+   "region_code": "UK",
+   "department": "Women",
+   "record_count": 1987,
+   "bytes": 5031737,
+   "sha256": "adb5c2ae0af3d770132c58a97b99fca659088904fde55046eebb4b460e385c99"
+  },
+  {
+   "path": "records/UK/women-8.json",
+   "region_code": "UK",
+   "department": "Women",
+   "record_count": 909,
+   "bytes": 2271167,
+   "sha256": "d955a3dec034d2e2594f42520411cb007fd416782b06265ae0fec96bc25e8c18"
+  },
+  {
+   "path": "records/US/baby.json",
+   "region_code": "US",
+   "department": "Baby",
+   "record_count": 555,
+   "bytes": 1395344,
+   "sha256": "b0124d569a81c8fe7c6c997b77a6bf4d4360d3ee33ba3cde25d13708451b4121"
+  },
+  {
+   "path": "records/US/kids.json",
+   "region_code": "US",
+   "department": "Kids",
+   "record_count": 1942,
+   "bytes": 4725786,
+   "sha256": "2c662eb26142d769fa70a08497f7bb1142004d0e46f74a7c35d6970c132c8008"
+  },
+  {
+   "path": "records/US/men-1.json",
+   "region_code": "US",
+   "department": "Men",
+   "record_count": 2059,
+   "bytes": 5024599,
+   "sha256": "c0792856a29f62f59a9f9296d51b0c39b89c854442906650f2e777dc1355b227"
+  },
+  {
+   "path": "records/US/men-2.json",
+   "region_code": "US",
+   "department": "Men",
+   "record_count": 2064,
+   "bytes": 5023407,
+   "sha256": "2af2496c5c414c202c3a1b1e074c37c1544c44e96247fa5988d01cfa2373fc7b"
+  },
+  {
+   "path": "records/US/men-3.json",
+   "region_code": "US",
+   "department": "Men",
+   "record_count": 2092,
+   "bytes": 5020817,
+   "sha256": "e889ed6ff9dbb192260a818d02201cedf08f15a7f61ed7165a8976cf287126c8"
+  },
+  {
+   "path": "records/US/men-4.json",
+   "region_code": "US",
+   "department": "Men",
+   "record_count": 858,
+   "bytes": 2086684,
+   "sha256": "a7712576b676d0b90bbc6d56d59c02730564d9e710fcc4322325cdd66dc9189d"
+  },
+  {
+   "path": "records/US/unisex-1.json",
+   "region_code": "US",
+   "department": "Unisex",
+   "record_count": 2018,
+   "bytes": 5026389,
+   "sha256": "063c662895845de621cb0c104a412b8449f04ee70bf6e779ab6e316e1e6f1183"
+  },
+  {
+   "path": "records/US/unisex-2.json",
+   "region_code": "US",
+   "department": "Unisex",
+   "record_count": 2028,
+   "bytes": 5027937,
+   "sha256": "935db3f432da89dd92ae4cc7d0ef9bf81b5209677843af4068b39bba8c7164bd"
+  },
+  {
+   "path": "records/US/unisex-3.json",
+   "region_code": "US",
+   "department": "Unisex",
+   "record_count": 1998,
+   "bytes": 5028583,
+   "sha256": "91aa06761d2e263070a741dbaa626529454cc3b13bbf2361ae8110f7a0ca01ad"
+  },
+  {
+   "path": "records/US/unisex-4.json",
+   "region_code": "US",
+   "department": "Unisex",
+   "record_count": 1314,
+   "bytes": 3310746,
+   "sha256": "9fc62d1b08cd305b0e4edc562ae3871d99fe9e5c083a5d081bbe5e281a035af5"
+  },
+  {
+   "path": "records/US/women-1.json",
+   "region_code": "US",
+   "department": "Women",
+   "record_count": 2033,
+   "bytes": 5026267,
+   "sha256": "6b49d4f1dc9762fecf8796af85ea1888e33e78f964be315a547d0610b7268405"
+  },
+  {
+   "path": "records/US/women-2.json",
+   "region_code": "US",
+   "department": "Women",
+   "record_count": 2031,
+   "bytes": 5026254,
+   "sha256": "8fc03a5c52674483ad399e29e2957b899765e329350cf1e3cd70be2b447d13b3"
+  },
+  {
+   "path": "records/US/women-3.json",
+   "region_code": "US",
+   "department": "Women",
+   "record_count": 2059,
+   "bytes": 5023012,
+   "sha256": "41c4a6111902454b1ae19cf5d9fd82d3c6f97fb9cc59584625754080d4e3e2d0"
+  },
+  {
+   "path": "records/US/women-4.json",
+   "region_code": "US",
+   "department": "Women",
+   "record_count": 2048,
+   "bytes": 5025761,
+   "sha256": "a8754ba293f49bfa2395a53a72c8e359c7d3472283db797b53f26a9c2da194ee"
+  },
+  {
+   "path": "records/US/women-5.json",
+   "region_code": "US",
+   "department": "Women",
+   "record_count": 2054,
+   "bytes": 5023701,
+   "sha256": "308fff1522a1a9ef5b87b6f30d96d2ee5ba00b9b5d17df41856d2bc79aba19da"
+  },
+  {
+   "path": "records/US/women-6.json",
+   "region_code": "US",
+   "department": "Women",
+   "record_count": 728,
+   "bytes": 1795531,
+   "sha256": "9bce10eb7aeadbc2d68b93ed3b438eba11b12d3730cc1c0b5c95b7e31f194a3e"
+  }
+ ],
+ "search_entry_schema": [
+  "variant_key",
+  "region_code",
+  "product_name",
+  "product_url_key",
+  "cn_product_code",
+  "cn_variant_code",
+  "official_sku",
+  "official_l2_id",
+  "color_name",
+  "color_display_code",
+  "size_label",
+  "size_display_code",
+  "category_path",
+  "category_paths",
+  "department",
+  "price_current",
+  "currency_code",
+  "stock_status",
+  "is_purchasable",
+  "captured_at_utc",
+  "product_url",
+  "variant_url",
+  "partition"
+ ],
+ "thumbnails": {
+  "path": "thumbnails.json",
+  "count": 7993,
+  "local_count": 3853,
+  "note": "keyed by '<region>|<product token>'; 'local' means the image is bundled with the site (delisted products), otherwise 'url' is loaded lazily"
+ },
+ "notes": [
+  "Records are loaded on demand: manifest -> summary/taxonomy -> market index -> partition files.",
+  "Every path is relative to this manifest and works when deployed in a subdirectory."
+ ]
+}
